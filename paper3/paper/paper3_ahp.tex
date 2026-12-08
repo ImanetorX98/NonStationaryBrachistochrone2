@@ -1,0 +1,105 @@
+% Shared body: corpo_paper3.tex; introduction with the main results: intro_ahp.tex.
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage[margin=1in]{geometry}
+\usepackage{xr-hyper}
+\usepackage{hyperref}
+\setlength{\emergencystretch}{4em}
+% file names in \texttt may break after an underscore
+\let\usuale\_
+\renewcommand{\_}{\usuale\allowbreak}
+\externaldocument[S-]{supplement_fronts_ahp}
+
+\newcommand{\Ehat}{\hat E}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\gopt}{g_{\rm opt}}
+\renewcommand{\theenumi}{\arabic{enumi}}
+\renewcommand{\labelenumi}{(\theenumi)}
+
+\theoremstyle{plain}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheorem{fact}[proposition]{Fact}
+\theoremstyle{definition}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{remark}[proposition]{Remark}
+
+\begin{document}
+
+\title[Global minimality of controlled-rail brachistochrones]{Global minimality of controlled-rail brachistochrones in conformal Kerr and Vaidya spacetimes}
+\author{Iman Rosignoli}
+\address{Department of Physics, University of Pavia, Via A.\ Bassi 6, 27100 Pavia, Italy}
+\email{iman.rosignoli01@universitadipavia.it}
+\subjclass[2020]{Primary 83C10, 53C50; Secondary 49K15, 49J15, 53C22, 83C15}
+\keywords{brachistochrone, Fermat principle, global hyperbolicity, null cut locus, optimal control,
+conformal Kerr spacetime, Vaidya spacetime, computer-assisted proof}
+
+\begin{abstract}
+A controlled-rail brachistochrone is the fastest trajectory that keeps a prescribed energy relative to a selector
+field. We study global minimality in conformal Kerr (Thakurta--Kerr) spacetimes with a time-dependent factor and
+in ingoing Vaidya, for arrival and proper time. On the arrival branch the rails are the null curves of an
+auxiliary Lorentzian metric, so first arrival is a Fermat problem: where this metric is globally hyperbolic,
+minimality among all three-dimensional competitors holds exactly up to the null cut point. For conformal
+Schwarzschild with $\Ehat^2/A^2\ge3/2$, for any factor, the first event at swept angle $\pi$, if reached, is the null
+cut point; below $3/2$ this
+holds within an explicit radius, and the threshold is sharp. The rule extends to Vaidya with non-decreasing mass,
+below $3/2$ under radius and accretion-rate bounds. For conformal Kerr we prove a three-dimensional excursion
+barrier, a small-spin result, and equatorial results at every spin for constant data and in certified bands
+otherwise. On the proper-time branch the infimum can fail to
+be attained through escape toward $r=2M$, or toward the return frontier in Vaidya. We compute the escape price, select constant-data minimizers by a
+convex-envelope rule, and prove selection near constant data. Under explicit gap conditions, a late drop of the
+factor destroys attainment, late accretion preserves the minimizer, and early accretion beyond the critical
+separation prevents it. Computer-assisted steps are explicit inequalities certified in exact or interval
+arithmetic.
+\end{abstract}
+\maketitle
+
+\input{intro_ahp}
+
+\input{corpo_paper3}
+
+\section*{Acknowledgments}
+The author thanks the University of Pavia for a stimulating environment. The use of AI tools is described in the Introduction; all AI-assisted
+material incorporated in the manuscript was critically reviewed and independently verified by the author, who
+takes full responsibility for the accuracy, originality and integrity of the work. Symbolic checks used \textsc{Mathematica}~\cite{Mathematica} and
+\textsc{SymPy}~\cite{SymPy}; interval arithmetic used \textsc{mpmath}~\cite{mpmath}; numerical diagnostics used
+\textsc{NumPy}~\cite{NumPy} and \textsc{SciPy}~\cite{SciPy}. 
+
+\section*{Supplementary material}
+The supplementary material contains the alternative convex-front argument, complements to the main results
+with their proofs, the descriptions of the computer-assisted certificates, and the detailed proofs and constants
+of the examples.
+
+\section*{Declarations}
+\subsection*{Funding}
+No funding was received for conducting this study.
+
+\subsection*{Competing interests}
+The author has no relevant financial or non-financial interests to disclose.
+
+\subsection*{Ethics approval and consent}
+Not applicable.
+
+\subsection*{Data and code availability}
+The certificate files, the independent verifier with its tampering tests, the interval-arithmetic and
+Riemann-sum scripts and the symbolic verification scripts supporting the findings of this study are openly
+available in the folder \texttt{paper3} of the repository NonStationaryBrachistochrone2,
+\url{https://github.com/ImanetorX98/NonStationaryBrachistochrone2}, archived on Zenodo~\cite{Rosignoli2026CodeIII}.
+Each computer-assisted step of the paper is listed in its file \texttt{RESULTS\_MAP.md} with the script that
+checks it and the log of our run.
+
+\subsection*{Author contributions}
+Iman Rosignoli: Conceptualization; Data curation; Formal analysis; Investigation; Methodology; Software;
+Validation; Visualization; Writing -- original draft; Writing -- review \& editing.
+
+\bibliographystyle{amsplain}
+\bibliography{refs3}
+
+\end{document}

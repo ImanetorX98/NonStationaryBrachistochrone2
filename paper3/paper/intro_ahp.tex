@@ -1,0 +1,296 @@
+% Introduction of the version for Annales Henri Poincare (main results stated first).
+% The body (sections 2 onwards) is the shared file corpo_paper3.tex. Requires the environment mainthm
+% (Theorems A, B, ...) defined in the preamble of the wrapper.
+% ======================================================================
+\section{Introduction}
+\label{sec:intro}
+% ======================================================================
+\subsection{The problem}
+Let $(M,g)$ be a time-oriented Lorentzian manifold and $W$ a future-directed timelike vector field, the
+\emph{selector}. A \emph{rail curve} of charge $\Ehat>0$ is a future-directed timelike curve whose unit tangent
+$u$ satisfies $-g(u,W)=\Ehat$: a massive body held by a steering control at a prescribed value of its energy
+relative to $W$. Given a launch event $o$ and a spatial target, a \emph{controlled-rail brachistochrone} is a
+rail curve from $o$ to the target that minimizes either the arrival time or the proper time of the body. In
+Paper~I~\cite{PaperOne} the problem was set up as a time-optimal control problem on a non-stationary spacetime,
+with existence and normality of minimizers on compact regular domains (Theorems~I.1 and~I.2) and a
+Hamilton--Jacobi \emph{verification} criterion for global optimality (Proposition~I.3); Paper~II~\cite{PaperTwo}
+specialized it to the conformal Kerr (Thakurta--Kerr) geometry $g=A(\eta)^2g_{\rm Kerr}$ with
+$W=\partial_\eta$~\cite{Thakurta1981,Kerr1963}, located the control domain, which on the equator ends at $r=2M$, where the selector
+becomes null, in the absence of an earlier freezing boundary, and classified the exterior extremals.
+
+Apart from the frozen equatorial statement of Paper~II, which gives the global minimum of the arrival time within
+each homotopy class of equatorial paths for a constant factor at zero spin with $\Ehat^2/A^2\ge3/2$, neither paper
+provides a statement of \emph{global} minimality that holds without constructing a value
+function by hand: a comparison with competitors that wind the other way, reverse radially, or leave the
+equatorial plane, over durations that are not short. This paper supplies such statements for the two costs that
+matter physically, the arrival time and the proper time $\tau$ of the body, in conformal Kerr with a
+time-dependent factor and in ingoing Vaidya; the arrival time is measured by the conformal time $\eta$, equivalently
+coordinate time, in conformal Kerr, and by the advanced time $v$ in Vaidya. The two costs behave in structurally
+different ways. On the \emph{arrival branch} minimality is lost at a null cut point. On the \emph{proper-time branch}
+minimizing sequences can escape toward the boundary of the control domain, where angular motion becomes cheap, and the
+infimum can fail to be attained; between interior candidates a separate selection rule decides.
+
+Throughout, $q=\Ehat^2/A^2$ denotes the effective energy ratio and $\Delta\varphi$ the angle swept by a planar
+curve about the centre. In conformal Kerr the selector is $W=\partial_\eta$ and the \emph{regular domain} is
+$D=\{\eta\in I,\ f>0,\ Z<1\}$ with $Z=A^2f/\Ehat^2$ (section~\ref{sec:aux}): the rail freezes on $Z=1$ and cannot
+enter $Z>1$. In ingoing Vaidya the selector is $\partial_v$, $q=\Ehat^2$, and for $\Ehat>1$ the regular domain is
+$r>2m(v)$. The charge $\Ehat$ is the contraction with $W$, which need not be a unit field.
+
+\subsection{Main results}
+\label{sec:main-results}
+The first result turns the arrival problem into a Fermat problem for an auxiliary Lorentzian metric. With the
+threading data $(f,\beta,h)$ of the seed and its optical metric $h_0=h/f$ (section~\ref{sec:aux}), set
+\begin{equation}
+  \gopt=-(\dd\eta-\beta)^2+N\,h_0,\qquad N=\Big(1-\frac{A(\eta)^2f}{\Ehat^2}\Big)^{-1}.
+  \label{eq:gopt-intro}
+\end{equation}
+
+\begin{mainthm}[the arrival branch is a Fermat problem]\label{mthm:fermat}
+In conformal Kerr, on $D$ the rail curves of charge $\Ehat$ are, as unparametrized curves, exactly the future-directed null curves
+of $\gopt$, and the normal Pontryagin extremals of the arrival-time problem are its null geodesics. If $(D,\gopt)$
+is globally hyperbolic, then for every launch event $o$ and every spatial target different from the spatial point
+of $o$ and reached by some future-directed causal curve of $\gopt$ from $o$, the first arrival is attained; every first-arrival curve is a
+null pregeodesic of $\gopt$ without conjugate points in its interior; and a null geodesic from $o$ arrives first
+at the spatial point of each of its events exactly up to its null cut point, if one occurs in $D$:
+the first conjugate point or the first point reached by a second maximal null geodesic from $o$. For conformal Schwarzschild with
+$\sup A<\Ehat$, $(D,\gopt)$ is globally hyperbolic and the slices $\eta=\mathrm{const}$ are Cauchy surfaces,
+with no condition on $A'$ or $A''$.
+\end{mainthm}
+
+This is Proposition~\ref{prop:rail-null}, Proposition~\ref{prop:extremals}, Proposition~\ref{prop:first-arrival}
+and Theorem~\ref{thm:schw}. The rail-to-cone identification places the arrival problem in the cone-structure
+framework for time-dependent Zermelo navigation (section~\ref{sec:intro-new}); Proposition~\ref{prop:first-arrival}
+gives the first-arrival and cut-point criterion under its causal hypotheses (compare Javaloyes, Pend\'as-Recondo and
+S\'anchez~\cite{JavaloyesPendasSanchez2021}, Corollary~4.6, for first arrival from a source), and
+Theorem~\ref{thm:schw} proves global hyperbolicity in conformal Schwarzschild. In Vaidya the same role is played by its
+own auxiliary metric
+(section~\ref{sec:vaidya-arrival}). The rest of the arrival branch locates the cut point.
+
+\begin{mainthm}[the cut point at the antipode, and a sharp threshold]\label{mthm:angle}
+Let $a=0$, let $A$ be smooth and positive on an open interval $I\supset[\eta_0,\infty)$ with $\sup_IA<\Ehat$, and
+let $\gamma$ be a rail extremal of the arrival branch launched at $o=(\eta_0,x_0)$ in $r>2M$.
+\begin{enumerate}
+\item If $q\ge3/2$ on $I$, then at each event of $\gamma$ the segment is the global
+  minimum of the arrival time to its spatial point, among all rail curves in three dimensions, if and only if
+  $\Delta\varphi\le\pi$; the minimum is unique for $\Delta\varphi<\pi$, up to reparametrization, and an event with
+  $\Delta\varphi=\pi$, when reached, is the first null cut point. Radial extremals have no cut point at finite time.
+\item If only $q\ge q_{\min}>1$ on $I$, the same holds for non-radial extremals at events whose launch and
+  target radii are below an explicit radius $R(q_{\min})>8M$; the bound is sufficient.
+\item For every constant $A$ with $1<q<3/2$ the conclusion of (1) fails: there are rays with an in-plane
+  conjugate point at swept angle below $\pi$, and just beyond that point a segment whose swept angle is still below
+  $\pi$ is no longer minimizing.
+\end{enumerate}
+\end{mainthm}
+
+These are Theorem~\ref{thm:angle}, Theorem~\ref{thm:angle-radius} and Proposition~\ref{prop:sharp32}. The
+threshold $3/2$ has a geometric reading: to first order the Fermat geometry of a constant factor carries a mass
+with the sign of $2q-3$, whose repulsion below $3/2$ produces a radial caustic.
+
+\begin{mainthm}[ingoing Vaidya, arrival branch]\label{mthm:vaidya}
+Let $\Ehat>1$ and let the mass $m(v)$ be smooth, positive and non-decreasing on an open interval. Then the problem
+of the earliest arrival in advanced time $v$ is a Fermat problem on the whole regular exterior $r>2m(v)$, which is
+globally hyperbolic. If $q=\Ehat^2\ge3/2$, every compact segment of a non-radial ray from the launch with swept
+angle in $(0,\pi)$ is the unique earliest arrival at the spatial receiver through its end point, up to
+reparametrization, among all three-dimensional competitors, and the event at swept angle $\pi$, when reached, is
+the first null cut point. If $1<q<3/2$, the same holds provided
+\begin{gather*}
+  0<m_0\le m\le m_{\max},\qquad 0\le m'<\mu_*(q)=\min\Big\{\frac1{27q},\frac{q-1}q\Big\},\\
+  \max\{r_0,r_T,3m_{\max}\}<\widehat R(q)\,m_0,
+\end{gather*}
+with launch and target radii $r_0,r_T$ and an explicit function $\widehat R(q)>8$; beyond $\pi$ the segment is not
+minimizing.
+\end{mainthm}
+
+These are Theorems~\ref{thm:vaidya-arrival}, \ref{thm:vaidya-antipodal-cut} and~\ref{thm:vaidya-radius}; no
+closeness to constant mass and no limit of $m$ are assumed for $q\ge3/2$.
+
+\begin{mainthm}[conformal Kerr on the equator]\label{mthm:kerr}
+Let $A$ be smooth and positive on an open interval $I\supset[\eta_0,\infty)$, let the launch and target radii exceed
+$2M$, and let $|a|\le M$. Assume first that $A$ is constant with $q\ge5/3$. On the equator,
+among all future causal curves of the extended metric $G$ of section~\ref{sec:kerr-eq} in $r>r_+$, which agrees with
+$\gopt$ up to a positive factor for $r>2M$, each winding class of the receiver contains exactly one null geodesic from
+$o$ (except the class of zero winding when the receiver contains $o$), and it is the earliest arrival of its class;
+the earliest arrival overall lies in one of the two classes adjacent to the reference angle $\Theta_0$ (that of the
+ray of zero angular momentum, or $\Theta_0=0$ for equal radii), and the equatorial null cut locus of $o$ in $r>2M$ is
+the set of events at which these two classes tie. The same holds for factors with $q\ge5/2$ on $I$ under the
+explicit bounds of Proposition~\ref{prop:kerr-Kvar}, at every time of $I$, on the first two derivatives of
+$u=A^2/\Ehat^2$: with competitors in $r>2M$ for $|a|\le33M/50$, and
+in $r>r_+$ for $r_+/M$ in explicit bands, which reach $|a|=\sqrt{2451}\,M/50\approx0.9902\,M$.
+\end{mainthm}
+
+This is Theorem~\ref{thm:kerr-eq}; the signs it needs are reduced in the body to explicit polynomial inequalities,
+which are proved by exact certificates. When the competitors range over $r>r_+$, the minimum of $G$ is the minimum
+over physical rails as soon as one minimizer stays in $r>2M$ (Corollary~\ref{cor:kerr-rails}).
+In three dimensions we prove the cut-point rule within an explicit excursion barrier (Theorem~\ref{thm:kerr}) and
+the persistence of the zero-spin minimum at small spin (Theorem~\ref{thm:D}).
+
+On the proper-time branch the cost is the integral in conformal time of a positive potential under a speed limit,
+and it is not a Fermat problem: the null correspondence does not turn the proper time into a first-arrival time,
+and for a constant factor the problem reduces instead to a Riemannian metric, as in Perlick's stationary reduction.
+The surface $r=2M$ lies at finite cost, and its role is played by the \emph{escape price}: the infimum of the cost
+over curves that come arbitrarily close to it.
+
+\begin{mainthm}[the proper-time branch: escape and selection]\label{mthm:tau}
+Let $a=0$, let $A\in C^1(I)$ be positive with $\sup_IA<\Ehat$ on an open interval $I\supset[\eta_0,\infty)$, let the
+arrival time be unrestricted, and let the end points be distinct and lie in $r>2M$.
+\begin{enumerate}
+\item If $A\to A_\infty>0$, the escape price is $B=D_\downarrow(\eta_0,r_0)+R_{A_\infty}(r_f)$: the cost of the optimal
+  descent, which pays $A$ along its own history, plus the ascent at the limiting value of $A$. If the infimum lies
+  below $B$, a global minimizer exists and is a rail curve; if no minimizer exists, the infimum equals $B$.
+\item For constant $A$, equal radii $r_0=r_f$ and $0<\delta\le\pi$, there is a critical separation $\delta_c$: below it
+  the minimum is attained in the interior, at $\delta_c$ an interior minimizer ties with the escape path, and above
+  it the infimum is not attained. The minimizers in the metric completion are the contact
+  points of a function $\mathcal S$ of the Clairaut constant with its supporting line of slope $-\delta$, the contact
+  at $L=0$ representing the escape path, a Maxwell rule, and
+  $\delta_c=\max_{0<L\le\rho_0}\frac1L\int_0^L\Delta(s)\,\dd s$, where $\Delta(L)$ is the angle of the geodesic with
+  Clairaut constant $L$ and $\rho_0$ the value at the end points. The rule can select two interior minimizers at
+  once.
+\item Let $0<\delta<\pi$ and let the frozen problem at a constant factor $A_0$ have a unique interior minimizer
+  below the escape price, with non-degenerate planar shooting. If $A$ is close to $A_0$ in $C^1_b([\eta_0,\infty))$,
+  the minimizer is unique among three-dimensional rail curves, up to reparametrization, and continues the frozen
+  one; for $A_\epsilon=A_0+\epsilon\alpha$ with $\alpha\in C^1_b$ the minimal cost has an explicit first
+  variation.
+\item Let $A$ drop, monotonically and in a $C^1$ way, from a plateau $A_0$ to a plateau $A_\infty$ with
+  $0<A_\infty<A_0<\Ehat$, let $0<\delta\le\pi$, and assume the explicit cost-gap and transition-duration conditions
+  of Theorem~\ref{thm:tau-var-late}. If the initial plateau is long enough, the infimum is the escape price and no
+  rail curve attains it.
+\end{enumerate}
+\end{mainthm}
+
+These are Theorems~\ref{thm:escape}, \ref{thm:maxwell}, \ref{thm:tau-P} and~\ref{thm:tau-var-late}, with
+Proposition~\ref{prop:critical} and Proposition~\ref{prop:maxwell-angle}; for constant $A$ and $q\ge3/2$ the classification
+extends to unequal radii (Theorem~\ref{thm:unequal}). The same program is carried out on the equator with spin, where the
+boundary becomes a ring with a finite cost per radian (section~\ref{sec:tau-eq}), and for ingoing Vaidya, where
+the escape price involves the frontier from which the target can still be reached
+(Theorem~\ref{thm:vaidya-escape}): there, under an explicit cost condition, accretion that starts late
+enough leaves the frozen minimizer in place (Theorem~\ref{thm:vaidya-late}), and when the final frozen problem has no
+minimizer, accretion that reaches its final mass soon enough prevents a minimizer (Theorem~\ref{S-thm:vaidya-early}). Table~\ref{tab:results} lists all the results with their hypotheses. Numbers with the prefix S refer to the
+supplementary material, which contains complements to the main theorems with their proofs, the examples with
+explicit constants and the computer-assisted steps; the proofs of Theorems~A--E are in this paper.
+
+\begin{table}
+\caption{\label{tab:results}Main results. $q=\Ehat^2/A^2$ is the effective energy ratio; for Vaidya
+$q=\Ehat^2$.}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}}
+\hline\hline
+Geometry, branch & Regime & Result\\
+\hline
+Conformal Schwarzschild, arrival & $q\ge3/2$, any $A(\eta)$ & cut at swept angle $\pi$ when reached (Theorem~\ref{thm:angle})\\
+ & $q<3/2$ & non-radial rays: cut at $\pi$ when reached, within $R(q_{\min})>8M$ (Theorem~\ref{thm:angle-radius}); sharp for constant $A$
+ (Proposition~\ref{prop:sharp32})\\
+Vaidya, arrival & $\Ehat^2\ge3/2$, $m'\ge0$ & non-radial rays: cut at the antipode when reached (Theorem~\ref{thm:vaidya-antipodal-cut})\\
+  & $1<\Ehat^2<3/2$, $0\le m'<\mu_*$ & non-radial rays: cut at $\pi$ when reached, if $\max\{r_0,r_T,3m_{\max}\}<\widehat R\,m_0$ (Theorem~\ref{thm:vaidya-radius})\\
+ & $m'<0$ & conditional (Theorem~\ref{S-thm:vaidya-dec})\\
+Conformal Kerr, arrival & 3D, fast arrivals & cut-point rule within a barrier (Theorem~\ref{thm:kerr})\\
+ & 3D, small spin & continuation of the $a=0$ minimum (Theorem~\ref{thm:D})\\
+  & equator, constant $A$, $q\ge5/3$, $|a|\le M$ & one ray per winding class; two classes compete (Theorem~\ref{thm:kerr-eq})\\
+  & equator, variable $A$, $q\ge5/2$, small spin or certified spin bands & the same, under bounds on $u',u''$ (Theorem~\ref{thm:kerr-eq})\\
+Conformal Schwarzschild, proper time & constant $A$ & escape beyond $\delta_c$; Maxwell rule (Theorems~\ref{thm:maxwell}
+ and~\ref{thm:unequal})\\
+ & variable $A$ & escape price (Theorem~\ref{thm:escape}); selection near constant $A$ (Theorem~\ref{thm:tau-P}); late
+ drops (Theorem~\ref{thm:tau-var-late}); examples (section~\ref{sec:tau-var-finite})\\
+Conformal Kerr, proper time & equator & ring and escape price; selection; example (section~\ref{sec:tau-eq})\\
+Vaidya, proper time & $m'\ge0$ & escape price (Theorem~\ref{thm:vaidya-escape}); late and early accretion, last contact
+ (Theorem~\ref{thm:vaidya-late}; Theorems~\ref{S-thm:vaidya-early} and~\ref{S-thm:vaidya-contact})\\
+\hline\hline
+\end{tabular}
+\end{table}
+
+\subsection{What is new, and the methods}
+\label{sec:intro-new}
+Fermat's principle characterizes free motion. Kovner~\cite{Kovner1990} formulated an arrival-time principle in
+arbitrary, including non-stationary, metrics for massless and massive particles, whose extremals are geodesics of the
+spacetime, under the mass-shell constraint alone, and asked for extremality rather than minimality;
+Perlick~\cite{Perlick1990} proved the principle for light rays reaching a timelike curve in an arbitrary Lorentzian
+manifold; and the null and timelike cut loci are classical (Beem and Ehrlich~\cite{BeemEhrlich1979GRG}). Rail curves are
+timelike for the physical metric and satisfy a prescribed selector-charge constraint, maintained by a steering
+control; in general they need not be geodesics of that metric, and their fastest arrival is a control problem. At fixed conformal time their arrival integrand is the Randers metric
+$\sqrt N|\dd x|_{h_0}+\beta(\dd x)$ (eq.~\eqref{eq:randers3}; Paper~II found it on the equator), so the arrival branch is a time-dependent Zermelo problem.
+Such problems are cone-geodesic problems for a cone structure on spacetime (Javaloyes and
+S\'anchez~\cite{JavaloyesSanchez2020}, Corollary~6.10), and for ellipsoidal indicatrices the cone is that of a
+Lorentz metric (Javaloyes, Pend\'as-Recondo and S\'anchez~\cite{JavaloyesPendasSanchez2021}, Proposition~5.1). Theorem~\ref{mthm:fermat} places the rails in this
+framework: we derive $\gopt$ directly from the rail condition, including its non-stationarity through $A(\eta)$, and
+combine it with the theory of the null cut locus and an abstract first-arrival theorem for static receivers
+(Proposition~\ref{prop:first-arrival}). The new results are what this makes possible: the \emph{location} of the
+cut point, which the abstract theory does not give, together with the sharp threshold $3/2$
+(Theorems~\ref{mthm:angle}--\ref{mthm:kerr}), and, on the proper-time branch, where the null correspondence does not
+turn the cost into a first-arrival time, the escape price, which organizes the global theory
+(Theorem~\ref{mthm:tau}).
+
+The cut point is located with two tools. In a conformal representative with static slices the difference of the
+two Jacobi modes along a ray contains no time derivative of the factor, and for $q\ge3/2$ a Sturm comparison
+excludes conjugate points before $\pi$; the rays that reach a receiver are then counted in the universal cover of a plane with the
+Morse theory of light rays of Giannoni, Masiello and Piccione~\cite{GiannoniMasielloPiccioneMorse}
+(Proposition~\ref{prop:count}). Below $3/2$ the comparison fails only at large radii, and a ray never turns from
+outgoing to ingoing beyond $3M$, so a ray with radial end points $r_0,r_T$ stays in $r\le\max\{r_0,r_T,3M\}$. For conformal Kerr the exterior is not globally hyperbolic for $\gopt$, but a radial
+excursion costs an explicit amount of conformal time, uniformly in latitude, which confines fast competitors; on
+the equator a first variation in the angle of the receiver shows that only two winding classes compete. On the
+proper-time branch both mechanisms rest on two elementary bounds: waiting above a radius costs at least the elapsed
+time times the potential there, and every radial passage costs at least a fixed weight per unit radius.
+
+\paragraph{Computer-assisted steps.} Some statements depend on explicit signs and numbers: the positivity of
+curvature polynomials on the equator of Kerr, bounds on integrals that fix the critical separation for given data,
+and the constants of the examples. In each case the text reduces the claim analytically to finitely many explicit inequalities, which are
+then certified in exact rational or outward-rounded interval arithmetic, with independent verifiers; the
+certificates and their descriptions are in the supplementary material and in the accompanying repository. Where
+the reduction is itself a complete proof, as for the closed forms of the Vaidya example, the certificate serves as
+an independent check. Floating-point computations reported in the text are labeled as diagnostics and are not used
+in any proof.
+
+\paragraph{Verification methods and use of AI tools.} Three AI models were used in this work: OpenAI
+\mbox{GPT-6}~Astra and \mbox{GPT-6.1}~(Sol), through OpenAI Codex, and Anthropic Claude Opus~5.5, through Claude
+Code. They assisted with symbolic-algebra checks, with writing the scripts that generate the certificates and the
+independent verifiers, with drafting and auditing derivations and proofs, with bibliographic verification against
+the primary sources, and with language and structural editing. They were used because the proofs involve long
+case distinctions and many explicit constants, for which independent cross-checks reduce the risk of error; work
+produced through one interface was audited through the other. No result rests on AI output alone. The author
+checked the derivations used in proofs; symbolic identities and explicit inequalities were also cross-checked in
+\textsc{Mathematica}. The 33 portable curvature certificates are checked by an independent verifier that imports no
+code from their generators. The remaining computer-assisted bounds are verified by the exact-arithmetic and
+interval procedures documented in the supplementary material.
+
+\subsection{Relation to earlier work}
+The travel-time and arrival-time brachistochrones of stationary spacetimes were treated variationally by
+Perlick~\cite{Perlick1991}, who also reduces the proper-time problem with prescribed energy to a Riemannian metric
+(his Proposition~3.1) in a stationary spacetime. Giannoni and Piccione~\cite{GiannoniPiccione2002} formulate an
+arrival-time variational problem for a general observer field and establish variational principles, existence and
+multiplicity results in the stationary case. Giannoni, Piccione and Verderesi~\cite{GiannoniPiccioneVerderesi1997}
+gave a sub-Riemannian formulation whose admissible region $|Y|<k$ is the analogue of our control domain, and
+Caponio, Corona, Giamb\`o and Piccione~\cite{CaponioCoronaGiamboPiccione2024} treat fixed-energy solutions of a
+Lagrangian with an infinitesimal symmetry joining a point to a flow line of that symmetry. Hasse and
+Perlick~\cite{HassePerlick2006} applied Morse theory to lensing by a Kerr--Newman black hole, and their spin bound
+$m/\sqrt2$, at which the photon region reaches the ergosphere, is the limit $q\to\infty$ of the threshold $a^*(q)$ of
+section~\ref{sec:kerr-eq}. Earlier, Goldstein and Bender~\cite{GoldsteinBender1986} posed the special-relativistic
+brachistochrone in uniform fields, distinguishing laboratory and proper time, and Kamath~\cite{Kamath1988} extended
+it to the weak static field of a spherical source; Wang and Jia~\cite{WangJia2026} treat a traveler at constant
+local speed in static spherically symmetric spacetimes, a different constraint from the maintained energy of the
+rail. Ta\c{s}~\cite{Tas2025} builds ruled timelike surfaces from arrival-time extremals; in the static
+Schwarzschild exterior his reduction is our arrival-time optical metric at frozen factor, and he leaves rotating and
+non-stationary backgrounds open. At fixed $\eta$ the rail arrival integrand is a Randers~\cite{Randers1941}
+deformation of the null Fermat metric of Kerr~\cite{GibbonsWerner2008}: its quadratic part is $Nh_0$ and its
+one-form is $\beta$. The stationary null correspondence is described by Gibbons, Herdeiro, Warnick and
+Werner~\cite{GibbonsRanders2009}, and the associated Randers--Zermelo correspondence by Bao, Robles and
+Shen~\cite{BaoRoblesShen}; Paper~II found the rail integrand at the level of the cost functional. Beyond the
+boundary of the control domain the geometry continues as a wind Finslerian structure in the sense of Caponio,
+Javaloyes and S\'anchez~\cite{CaponioWind}, while the control problem ends there.
+
+\subsection{What is not covered, and plan}
+Not covered: conformal Kerr in three dimensions at finite spin beyond the barrier, which leads to a
+state-constrained problem at $r=2M$; on the equator, a time-dependent factor with $2\le q<5/2$ or
+$|a|>\sqrt{2451}/50\,M$, and the physical reading of the rail inside the ergoregion; the regime outside the uniform
+bound $\sup A<\Ehat$, including moving freezing fronts when they occur (Remark~\ref{rmk:freezing}); on the
+proper-time branch, the identification of the minimizer with a specific extremal between the regimes covered by the
+theorems; for Vaidya, decreasing masses outside the stated bounds and the necessity of the accretion-rate bound
+below $3/2$. The Kodama selector is required to remain timelike throughout.
+
+Section~\ref{sec:aux} derives $\gopt$ and identifies its null geodesics with the extremals of Papers~I and~II;
+section~\ref{sec:causal} collects the causal tools, proves an abstract first-arrival theorem and counts rays in the
+universal cover of a plane. Sections~\ref{sec:schw} and~\ref{sec:angle} treat conformal Schwarzschild,
+section~\ref{sec:persistence} persistence near constant data, section~\ref{sec:vaidya-arrival} the Vaidya arrival
+branch, sections~\ref{sec:kerr} and~\ref{sec:kerr-eq} conformal Kerr in three dimensions and on the equator. The
+proper-time branch follows: constant factor (section~\ref{sec:tau}), time-dependent factor
+(section~\ref{sec:tau-var}), equator with spin (section~\ref{sec:tau-eq}) and ingoing Vaidya
+(section~\ref{sec:vaidya-tau}); section~\ref{sec:conclusions} concludes with the open problems. The supplementary material contains an alternative proof by convex fronts, complements to the main results with
+their proofs (decreasing mass in Vaidya, global selection on the equator with spin, finite accretion, the
+adiabatic expansion of the minimizers), the explicit examples, and the computer-assisted steps with their constants.

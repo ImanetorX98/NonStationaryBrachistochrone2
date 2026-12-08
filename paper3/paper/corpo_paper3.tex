@@ -1,266 +1,3 @@
-% Global minimality of controlled-rail brachistochrones in conformal Kerr and Vaidya spacetimes.
-% Build: see README.md in this folder.
-\documentclass[aip,jmp,amsmath,amssymb,reprint]{revtex4-2}
-\usepackage{amsmath}
-\usepackage{array}
-\usepackage{amsthm}
-\usepackage{xcolor}
-\usepackage{graphicx}
-\usepackage{xr-hyper}
-\usepackage{hyperref}
-\setlength{\emergencystretch}{2em}
-\externaldocument[S-]{supplement_fronts}
-
-\newcommand{\Ehat}{\hat E}
-\newcommand{\dd}{\mathrm{d}}
-\newcommand{\gopt}{g_{\rm opt}}
-\renewcommand{\theenumi}{\arabic{enumi}}
-\renewcommand{\labelenumi}{(\theenumi)}
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
-
-\theoremstyle{plain}
-\newtheorem{theorem}{Theorem}
-\newtheorem{proposition}{Proposition}[section]
-\newtheorem{lemma}[proposition]{Lemma}
-\newtheorem{corollary}[proposition]{Corollary}
-\newtheorem{fact}[proposition]{Fact}
-\theoremstyle{definition}
-\newtheorem{definition}[proposition]{Definition}
-\newtheorem{remark}[proposition]{Remark}
-
-\begin{document}
-
-\title{Global minimality of controlled-rail brachistochrones in conformal Kerr and Vaidya spacetimes}
-\author{Iman Rosignoli}
-\email{iman.rosignoli01@universitadipavia.it}
-\affiliation{Department of Physics, University of Pavia, Via A.\ Bassi 6, 27100 Pavia, Italy}
-
-\begin{abstract}
-A controlled-rail brachistochrone is the fastest trajectory that keeps a prescribed energy relative to a selector
-field. We study global minimality in conformal Kerr (Thakurta--Kerr) spacetimes with a time-dependent factor and
-in ingoing Vaidya, for arrival and proper time. On the arrival branch the rails are the null curves of an
-auxiliary Lorentzian metric, so first arrival is a Fermat problem: where this metric is globally hyperbolic,
-minimality among all three-dimensional competitors holds exactly up to the null cut point. For conformal
-Schwarzschild the cut point lies at swept angle $\pi$ for any factor when $\Ehat^2/A^2\ge3/2$; below $3/2$ this
-holds within an explicit radius, and the threshold is sharp. The rule extends to Vaidya with non-decreasing mass,
-below $3/2$ under radius and accretion-rate bounds. For conformal Kerr we prove a three-dimensional excursion
-barrier, a small-spin result, and equatorial results at every spin for constant data and in certified bands
-otherwise. On the proper-time branch minimality is lost not at a conjugate point but by escape toward $r=2M$, or
-in Vaidya toward the return frontier. We compute the escape price, select constant-data minimizers by a
-convex-envelope rule, and prove selection near constant data. Under explicit gap conditions, a late drop of the
-factor destroys attainment, late accretion preserves the minimizer, and early accretion beyond the critical
-separation prevents it. Computer-assisted steps are explicit inequalities certified in exact or interval
-arithmetic.
-\end{abstract}
-\maketitle
-
-% ======================================================================
-\section{Introduction}
-\label{sec:intro}
-% ======================================================================
-A controlled-rail brachistochrone is the fastest way for a massive body, held by a steering control
-at a prescribed value $\Ehat$ of its energy relative to a selector field $W$, to reach a given place.
-In Paper~I~\cite{PaperOne} the problem was set up as a time-optimal control problem on a
-non-stationary spacetime, with existence and normality of minimizers on compact regular domains
-(Theorems~I.1 and~I.2) and a Hamilton--Jacobi \emph{verification} criterion for global optimality
-(Proposition~I.3); it treated FLRW, where every clock is a function of conformal time and the
-brachistochrone is the spatial geodesic of the slice, and Vaidya. Paper~II~\cite{PaperTwo}
-specialized it to the conformal Kerr (Thakurta--Kerr) geometry $g=A(\eta)^2g_{\rm Kerr}$ with
-$W=\partial_\eta$ \cite{Thakurta1981,Kerr1963}: it located the control domain, which ends at $r=2M$,
-classified the exterior extremals, and computed their adiabatic response to a slowly varying $A$.
-
-What neither paper provides is a statement of \emph{global} minimality that holds without
-constructing a value function by hand. Paper~I's criterion certifies a candidate once a solution of
-the Hamilton--Jacobi equation saturated by it is exhibited; short-time certificates can be built
-explicitly, but they cover durations that are small compared with the orbital time scales of
-interest, and they do not by themselves compare a candidate with competitors that wind the other
-way, reverse radially, or leave the equatorial plane. This paper supplies such statements for the
-two costs that matter physically: the arrival time (conformal time $\eta$, equivalently coordinate
-time) and the proper time $\tau$ of the traveling body.
-
-\paragraph{Two branches, two mechanisms.} The two costs behave in structurally different ways, and
-the paper is organized around this difference.
-\begin{itemize}
-\item On the \emph{arrival branch} the rails are exactly the future null curves of an auxiliary
-  Lorentzian metric
-  \begin{equation}
-    \gopt=-(\dd\eta-\beta)^2+N\,h_0,\qquad N=\Big(1-\frac{A(\eta)^2f}{\Ehat^2}\Big)^{-1},
-    \label{eq:gopt-intro}
-  \end{equation}
-  built from the threading data $(f,\beta,h)$ of the seed and its optical metric $h_0=h/f$
-  (section~\ref{sec:aux}). First arrival is a Fermat problem, and the global causal theory of
-  Lorentzian manifolds applies as it stands: where $\gopt$ is globally hyperbolic, first arrival is
-  attained, and a null geodesic arrives first exactly up to its null cut point, the first conjugate
-  point or the first point reached by a second null geodesic (Beem and
-  Ehrlich~\cite{BeemEhrlich1979GRG}). Minimality is lost beyond the cut point.
-\item On the \emph{proper-time branch} the cost is the integral in conformal time of a positive
-  potential under a speed limit, and it is not a Fermat problem. The surface $r=2M$, or in Vaidya the
-  frontier from which the target can still be reached, lies at finite cost, and angular motion
-  becomes cheap near it. Minimality is lost by \emph{escape}: beyond a critical separation the
-  cheapest way is to dive toward the boundary, turn there and climb out, and the infimum, the
-  \emph{escape price}, is not attained. Interior candidates are selected by comparing their cost with
-  this price.
-\end{itemize}
-Both mechanisms rest on two elementary bounds: waiting above a radius costs at least the elapsed
-time times the potential there, and every radial passage costs at least a fixed weight per unit
-radius. Table~\ref{tab:results} summarizes what is proved.
-
-\begin{table}
-\caption{\label{tab:results}Main results. $q=\Ehat^2/A^2$ is the effective energy ratio; for Vaidya
-$q=\Ehat^2$.}
-\footnotesize
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}}
-\hline\hline
-Geometry, branch & Regime & Result\\
-\hline
-Conformal Schwarzschild, arrival & $q\ge3/2$, any $A(\eta)$ & cut at swept angle $\pi$ (Theorem~\ref{thm:angle})\\
- & $q<3/2$ & cut at $\pi$ within $R(q_{\min})>8M$ (Theorem~\ref{thm:angle-radius}); sharp for constant $A$
- (Proposition~\ref{prop:sharp32})\\
-Vaidya, arrival & $\Ehat^2\ge3/2$, $m'\ge0$ & cut at the antipode (Theorem~\ref{thm:vaidya-antipodal-cut})\\
- & $\Ehat^2<3/2$, $0\le m'<\mu_*$ & cut at $\pi$ within $\widehat R\,m_0$ (Theorem~\ref{thm:vaidya-radius})\\
- & $m'<0$ & conditional (Theorem~\ref{thm:vaidya-dec})\\
-Conformal Kerr, arrival & 3D, fast arrivals & cut-point rule within a barrier (Theorem~\ref{thm:kerr})\\
- & 3D, small spin & continuation of the $a=0$ minimum (Theorem~\ref{thm:D})\\
- & equator, bands in $q$, $|a|\le M$ & one ray per winding class; two classes compete (Theorem~\ref{thm:kerr-eq})\\
-Conformal Schwarzschild, proper time & constant $A$ & escape beyond $\delta_c$; Maxwell rule (Theorems~\ref{thm:maxwell}
- and~\ref{thm:unequal})\\
- & variable $A$ & escape price (Theorem~\ref{thm:escape}); selection near constant $A$ (Theorem~\ref{thm:tau-P}); late
- drops (Theorem~\ref{thm:tau-var-late}); examples (section~\ref{sec:tau-var-finite})\\
-Conformal Kerr, proper time & equator & ring and escape price; selection; example (section~\ref{sec:tau-eq})\\
-Vaidya, proper time & $m'\ge0$ & escape price (Theorem~\ref{thm:vaidya-escape}); late and early accretion, last contact
- (Theorems~\ref{thm:vaidya-late}--\ref{thm:vaidya-contact})\\
-\hline\hline
-\end{tabular}
-\end{table}
-
-\paragraph{The arrival branch.} For conformal Schwarzschild ($a=0$) with $\sup A<\Ehat$, so that the
-rail never freezes, $\gopt$ is globally hyperbolic and first arrival is characterized by the cut-point
-rule in three dimensions, with no condition on $A'$ or $A''$ (Theorem~\ref{thm:schw}). The cut point
-lies at swept angle $\pi$ whenever $q\ge3/2$ on the whole future (Theorem~\ref{thm:angle}). Two tools
-do the work. In a conformal representative with static slices the difference of the two Jacobi
-modes contains no time derivative, which excludes conjugate points before $\pi$; and the rays that
-reach a receiver are counted in the universal cover of a plane with the Morse theory of light rays
-of Giannoni, Masiello and Piccione~\cite{GiannoniMasielloPiccioneMorse}
-(Proposition~\ref{prop:count}). Below $3/2$ the comparison fails only at large radii, and rays that
-matter never return from beyond $3M$: the rule holds for launch and target radii below an explicit
-$R(q_{\min})>8M$ (Theorem~\ref{thm:angle-radius}). It genuinely fails beyond: to first order the
-Fermat geometry of a constant factor carries a mass with the sign of $2q-3$, whose repulsion below
-$3/2$ produces a radial caustic, so $3/2$ is sharp (Proposition~\ref{prop:sharp32}). For ingoing
-Vaidya with non-decreasing mass the arrival branch is again a Fermat problem, globally hyperbolic on
-the whole regular exterior (Theorem~\ref{thm:vaidya-arrival}); for $\Ehat^2\ge3/2$ the cut point is
-at the antipode (Theorem~\ref{thm:vaidya-antipodal-cut}), and below $3/2$ the same radius argument
-works once the accretion rate is bounded, because accretion can turn an outgoing ray back
-(Theorem~\ref{thm:vaidya-radius}). For conformal Kerr the exterior $r>2M$ is not globally hyperbolic
-for $\gopt$, but fast competitors cannot reach $r=2M$: a radial excursion costs an explicit amount of
-conformal time, uniformly in latitude, and below that cost the cut-point rule holds in three
-dimensions (Theorem~\ref{thm:kerr}); for small spin the zero-spin minimum persists
-(Theorem~\ref{thm:D}). On the equatorial plane, in the regimes of Theorem~\ref{thm:kerr-eq} (constant data with
-$q\ge5/3$ at every spin; variable factors with $q\ge5/2$ for $|a|\le33M/50$ or in certified bands), each winding
-class contains one ray, which we prove with exact polynomial certificates, and a first variation in
-the angle of the receiver shows that only the two classes adjacent to the ray of zero angular
-momentum compete (Theorem~\ref{thm:kerr-eq}).
-
-\paragraph{The proper-time branch.} For $a=0$ and a constant factor the boundary $r=2M$ is a single
-point of the metric completion, at finite cost. For equal radii there is a critical separation
-$\delta_c$ beyond which the infimum is the dive and is not attained (Theorem~\ref{thm:antipodal},
-Proposition~\ref{prop:critical}); below it, the minimizer is selected by the lower convex envelope of
-a function of the Clairaut constant, a Maxwell rule (Theorem~\ref{thm:maxwell}), which can select two
-interior dips at once (Proposition~\ref{prop:maxwell-angle}); for $q\ge3/2$ the classification extends
-to unequal radii (Theorem~\ref{thm:unequal}). For a time-dependent factor every relaxed competitor
-has a rail of equal cost, every minimizer saturates its angular budget
-(Proposition~\ref{prop:tau-budget}), and when $A$ tends to a positive limit minimizers exist below an
-explicit escape price: the cost of
-the optimal descent, which pays $A$ along its own history, plus the ascent at the asymptotic value of
-$A$ (Theorem~\ref{thm:escape}). Near a constant factor the minimizer is unique and continues the frozen
-one (Theorem~\ref{thm:tau-P}). For finite variations the question is decided by comparing the frozen
-minimum with an escape price: a sufficiently late drop of $A$ leaves no minimizer under the
-cost-gap and transition-duration conditions of Theorem~\ref{thm:tau-var-late}: waiting costs, so a candidate must be close to $r=2M$ when
-the factor drops, with a small angular momentum, and the total angle it can then sweep is too small; explicit examples show uniqueness for a pulse and the three
-regimes of a drop (Theorems~\ref{thm:tau-var-pulse} and~\ref{thm:tau-var-drop}). On the equator with
-spin the boundary becomes a ring with a finite cost per radian, and the same program is carried out
-there (section~\ref{sec:tau-eq}). For ingoing Vaidya the velocity body is a translated ellipsoid and
-the escape price involves the frontier from which the target can still be reached
-(Theorem~\ref{thm:vaidya-escape}); near constant mass the minimizer continues the frozen one
-(Theorem~\ref{thm:vaidya-P}), late accretion leaves the frozen minimizer in place
-(Theorem~\ref{thm:vaidya-late}), early accretion beyond the frozen critical separation prevents a
-minimizer (Theorem~\ref{thm:vaidya-early}), and in between there is a last contact with the escape
-price (Theorem~\ref{thm:vaidya-contact}). On fixed time windows the selected minimizers admit a uniform
-first-order adiabatic expansion, which connects with Papers~I--II (section~\ref{sec:adiabatic-min}).
-
-\paragraph{Computer-assisted steps.} Some statements concern specific transcendental quantities:
-the positivity of curvature polynomials on the equator of Kerr, the critical separation for given
-data, and the constants of the examples. In each case the text reduces the claim analytically to
-finitely many explicit inequalities, which are then certified in exact rational or outward-rounded
-interval arithmetic, with independent verifiers; the certificates and their descriptions are in the
-supplementary material and in the accompanying repository. Where the reduction is itself a complete
-proof, as for the closed forms of the Vaidya example, the certificate serves as an independent check.
-Floating-point computations reported in the text are labeled as diagnostics and are not used in any
-proof.
-
-\paragraph{Verification methods and use of AI tools.} Three AI models were used in this work: OpenAI \mbox{GPT-6}~Astra and
-\mbox{GPT-6.1}~(Sol), through OpenAI Codex, and Anthropic Claude Opus~5.5, through Claude Code. They assisted with symbolic-algebra checks,
-with writing the scripts that generate the certificates and the independent verifiers, with drafting and
-auditing derivations and proofs, with bibliographic verification against the primary sources, and with
-language and structural editing. They were used because the proofs involve long case distinctions and
-many explicit constants, for which independent cross-checks reduce the risk of error; work produced
-through one interface was audited through the other. No result rests on AI output alone. The author checked the derivations used
-in proofs; symbolic identities and explicit inequalities were also cross-checked in \textsc{Mathematica}. The
-33 portable curvature certificates are checked by an independent verifier that imports no code from their
-generators. The remaining computer-assisted bounds are verified by the exact-arithmetic and interval
-procedures documented in the supplementary material.
-
-\paragraph{What is not covered.} Conformal Kerr in three dimensions at finite spin beyond the barrier,
-which leads to a state-constrained problem at $r=2M$; on the equator, a time-dependent factor with
-$2\le q<5/2$ or $|a|>\sqrt{2451}/50\,M$, and the physical reading of the rail inside the ergoregion; the regime outside the uniform bound $\sup A<\Ehat$, including moving freezing fronts when they occur
-(Remark~\ref{rmk:freezing});
-on the proper-time branch, the identification of the minimizer with a specific extremal between the
-regimes covered by the theorems; for Vaidya, decreasing masses outside the stated bounds and the
-necessity of the accretion-rate bound below $3/2$. The weak-field regime of a star that loses mass,
-relevant for the solar system, is a different problem, with the stellar surface in place of
-the surface $r=2M$. The Kodama selector is required to remain timelike throughout.
-
-\paragraph{Relation to earlier work.} Fermat's principle for arbitrary, including non-stationary, metrics was formulated by
-Kovner~\cite{Kovner1990} and proved in an arbitrary Lorentzian manifold by Perlick~\cite{Perlick1990}; the travel-time and arrival-time brachistochrones of stationary
-spacetimes were treated variationally by Perlick~\cite{Perlick1991}, who also reduces the proper-time
-problem with prescribed energy to a Riemannian metric (his Proposition~3.1) in a stationary spacetime.
-Giannoni and Piccione~\cite{GiannoniPiccione2002} formulate an arrival-time variational problem for a
-general observer field and establish variational principles, existence and multiplicity results in
-the stationary case. Giannoni, Piccione and Verderesi~\cite{GiannoniPiccioneVerderesi1997} gave a sub-Riemannian
-formulation whose admissible region $|Y|<k$ is the analogue of our control domain, and Caponio, Corona, Giamb\`o and
-Piccione~\cite{CaponioCoronaGiamboPiccione2024} treat fixed-energy solutions of a Lagrangian with an infinitesimal
-symmetry joining a point to a flow line of that symmetry. The Morse theory of light rays from an event to a timelike curve, in the form we
-use for stably causal spacetimes, is that of Giannoni, Masiello and
-Piccione~\cite{GiannoniMasielloPiccioneMorse}; Hasse and Perlick~\cite{HassePerlick2006} applied Morse
-theory to lensing by a Kerr--Newman black hole, and their spin bound $m/\sqrt2$, at which the photon
-region reaches the ergosphere, is the limit $q\to\infty$ of the threshold $a^*(q)$ of
-section~\ref{sec:kerr-eq}. Earlier, Goldstein and Bender~\cite{GoldsteinBender1986} posed the special-relativistic
-brachistochrone in uniform fields, distinguishing laboratory and proper time, and Kamath~\cite{Kamath1988} extended it
-to the weak static field of a spherical source; Wang and Jia~\cite{WangJia2026} treat a traveler at constant local
-speed in static spherically symmetric spacetimes, a different constraint from the maintained energy of the rail.
-Ta\c{s}~\cite{Tas2025} builds ruled timelike surfaces from arrival-time extremals; in the static Schwarzschild
-exterior his reduction is our arrival-time optical metric at frozen factor, and he leaves rotating and
-non-stationary backgrounds open. At fixed $\eta$ the rail arrival integrand is a Randers~\cite{Randers1941} deformation of the null
-Fermat metric of Kerr~\cite{GibbonsWerner2008}: its quadratic part is $Nh_0$ and its one-form is $\beta$. The
-stationary null correspondence is described by Gibbons, Herdeiro, Warnick and Werner~\cite{GibbonsRanders2009},
-and the associated Randers--Zermelo correspondence by Bao, Robles and Shen~\cite{BaoRoblesShen}; Paper~II found
-the rail integrand at the level of the cost functional. Beyond the boundary of the control domain the geometry continues as a wind Finslerian structure in the
-sense of Caponio, Javaloyes and S\'anchez~\cite{CaponioWind}, while the control problem ends there. What is new here is that the rail, including its non-stationarity through $A(\eta)$, is
-itself the null cone of a Lorentzian metric in one more dimension, so that the non-stationary
-arrival problem needs no separate treatment; and that on the proper-time branch, where no such
-reduction exists, the escape price organizes the global theory.
-
-\paragraph{Plan.} Section~\ref{sec:aux} derives $\gopt$ and identifies its null geodesics with the
-extremals of Papers~I and~II; section~\ref{sec:causal} collects the causal tools, proves an abstract
-first-arrival theorem and counts rays in the universal cover of a plane. Sections~\ref{sec:schw}
-and~\ref{sec:angle} treat conformal Schwarzschild, section~\ref{sec:persistence} persistence near constant
-data, section~\ref{sec:vaidya-arrival} the Vaidya arrival branch, sections~\ref{sec:kerr} and~\ref{sec:kerr-eq} conformal Kerr in three
-dimensions and on the equator. The proper-time branch follows: constant factor
-(section~\ref{sec:tau}), time-dependent factor (section~\ref{sec:tau-var}), equator with spin
-(section~\ref{sec:tau-eq}) and ingoing Vaidya (section~\ref{sec:vaidya-tau}); section~\ref{sec:conclusions}
-concludes with the open problems. The supplementary
-material contains an alternative proof by convex fronts, the computer-assisted steps and the constants of the
-examples.
-
 % ======================================================================
 \section{The rail as the null cone of an auxiliary metric}
 \label{sec:aux}
@@ -396,6 +133,13 @@ Uniqueness is clear because~\eqref{eq:rail} is linear in $\lambda$. Equation
 \eqref{eq:randers3} is~\eqref{eq:null-cone} written for $\dd x/\dd\eta$, and $N=n^2$ with
 $n=\Ehat/\sqrt{\Ehat^2-A^2f}$ by~\eqref{eq:ZN}.
 \end{proof}
+
+In the language of cone structures, \eqref{eq:randers3} exhibits the arrival branch as a time-dependent Zermelo
+problem with a Randers indicatrix, a translated ellipsoid. Its cone is the null cone of a Lorentz metric, as for any
+ellipsoidal indicatrix (Javaloyes, Pend\'as-Recondo and S\'anchez~\cite{JavaloyesPendasSanchez2021},
+Proposition~5.1), and the time-optimal problem is the cone-geodesic problem of Javaloyes and
+S\'anchez~\cite{JavaloyesSanchez2020} (section~6.3, Corollary~6.10). Proposition~\ref{prop:rail-null} obtains this
+metric directly from the rail condition.
 
 \begin{remark}[admissible classes]\label{rmk:classes}
 Paper~I works with absolutely continuous trajectories whose velocity lies a.e.\ in the
@@ -1691,191 +1435,14 @@ equations admit local apoastra. Whether the cut rule still holds under the state
 the accretion-rate bound is removed remains open.
 
 \paragraph{Decreasing mass.} In the ingoing Vaidya convention, a decreasing $m(v)$ corresponds to
-an ingoing negative-energy flux and violates the null energy condition; the profiles considered
-here may be viewed as effective evaporation models, rather than classical positive-energy
-accretion. The argument above used $m'\ge0$ only for global hyperbolicity and for the sign of the
-accretion term in the comparison. Both have quantitative replacements, at the price of a domain
-with a timelike boundary. The metric~\eqref{eq:vaidya-G} is Lorentzian on the whole ambient
-$\{r>0\}$, where $w=q-1+2m/r>0$, the $(v,r)$ block has determinant $-w/q$ and $v$ remains a time
-function; the competitors live in $\Lambda=\{r>2m(v)\}$. Set
-\begin{gather*}
-  F(v)=-2m''+\frac{m'+(4+5/q)\,m'^2+4(1+q)\,m'^3/q^2}{m},\\
-  H_q(z)=\frac{z\,[3(2q-3)(q-1)+(33q-38)z+40z^2]}{3(q-1)+4z},
-\end{gather*}
-and, for a launch $o=(v_0,r_0,\Omega_0)$, $R(v)=r_0+(v-v_0)/2$.
+an ingoing negative-energy flux and violates the null energy condition. The argument above used $m'\ge0$ only for
+global hyperbolicity and for the sign of the accretion term in the comparison. Both have quantitative replacements,
+at the price of a domain whose boundary $r=2m(v)$ is timelike. Under explicit hypotheses on $m$, $m'$ and $m''$, with
+$q\ge3/2$ and a margin $r_T>2\sup m$ at the receiver, a non-radial arrival extremal is the unique earliest arrival for
+swept angles in $(0,\pi)$ and the event at $\pi$, if reached, is its first cut point (Theorem~\ref{S-thm:vaidya-dec}); a logistic
+profile satisfies the hypotheses, also at $q=3/2$. The hypotheses, the statement and the proof are in
+section~\ref{S-sec:supp-vaidya-dec} of the supplementary material.
 
-\paragraph{Hypothesis (H$_{\rm dec}$).} $q=\Ehat^2\ge3/2$; $m\in C^\infty(\mathbb R)$ is positive with
-$-q<m'<0$ and $F\le0$ everywhere; $-m'(v)\le H_q\big(m(v)/R(v)\big)$ for $v\ge v_0$; the launch has
-$r_0>2m(v_0)$, and the receiver radius satisfies $r_T>2\sup m$.
-
-\begin{lemma}[the boundary]\label{lem:vaidya-dec-boundary}
-Under (H$_{\rm dec}$) the boundary $r=2m(v)$ of $\Lambda$ is smooth and timelike, and $\Lambda$ is light-convex: a
-null geodesic of the ambient metric contained in $\bar\Lambda$ with end points in $\Lambda$ lies in $\Lambda$.
-\end{lemma}
-
-\begin{proof}
-With $X=\partial_v+2m'\partial_r$, tangent to the boundary, $G(X,X)=4m'(1+m'/q)<0$. For a null vector $k$
-tangent to the boundary, $k^r=2m'k^v$ and $(2m)^2|k^\Omega|^2=-4m'(1+m'/q)(k^v)^2$, and a direct
-computation gives $\mathrm{Hess}_G(r-2m)(k,k)=(k^v)^2F(v)\le0$. Let a null geodesic in $\bar\Lambda$ touch the
-boundary at an interior parameter; parametrize it by $v$ and put $u=r-2m(v)\ge0$, with $u=u'=0$ at
-the contact. Eliminating the angular velocity with the null condition, which is regular there
-because $-4m'(1+m'/q)>0$, the radial equation reads $u''=F+E$ with $|E|\le C(|u|+|u'|)$, so
-$u''\le C(u+|u'|)$. Gr\"onwall applied to $(u')_+$ and $u$, forwards and backwards, gives $u\equiv0$
-near the contact; the set of contacts is open and closed along the geodesic, which would then lie
-on the boundary, contradicting its end points.
-\end{proof}
-
-\begin{lemma}[strict comparison]\label{lem:vaidya-dec-sturm}
-Under (H$_{\rm dec}$), along every future causal curve from $o$, $r(v)<R(v)$ for $v>v_0$, and along every
-non-radial null geodesic from $o$ in $\Lambda$, $K_\perp-K_\parallel>0$. In particular, in the plane of such a
-geodesic the in-plane mode has no zero on $(0,\pi]$: within the plane, no point with swept angle
-in $(0,\pi]$ is conjugate to $o$.
-\end{lemma}
-
-\begin{proof}
-Along a causal curve, $\dd r/\dd v\le s_+=wf/(\sqrt{qw}+w)<f/2<\frac12$, since $w<q$ and $0<f<1$; so
-$r(v)<R(v)$. For $q\ge3/2$, $H_q$ is strictly increasing on $z>0$: with $c_0=3(2q-3)(q-1)\ge0$, $c_1=33q-38>0$ and
-$c_2=3(q-1)>0$, the numerator of $H_q'$ is $c_0c_2+2c_1c_2z+(4c_1+120c_2)z^2+320z^3>0$; hence
-$m'+H_q(m/r)>m'+H_q(m/R)\ge0$, and the formula in the proof of Theorem~\ref{thm:vaidya-sturm}
-writes $K_\perp-K_\parallel$ as a positive multiple of $m'+H_q(m/r)$: indeed
-$mP(r)/r+m'r(3(q-1)r+4m)=r(3(q-1)r+4m)\,[m'+H_q(m/r)]$. With $u$ and $z$ as there, $W=z'u-zu'$ has
-$W'=(K_\perp-K_\parallel)uz>0$ while $u,z>0$, so $z>u>0$ before $\varphi=\pi$; at $\varphi=\pi$, $u=0$ and $W>0$
-give $z>0$.
-\end{proof}
-
-\begin{lemma}[null polygons]\label{lem:null-polygon}
-Let $\Lambda$ be an open subset of a stably causal Lorentzian manifold of dimension at least two and
-$c:[0,1]\to\Lambda$ a future causal curve. There is a future null broken geodesic in $\Lambda$ with the same end
-points; in particular it admits an $H^1$ parametrization.
-\end{lemma}
-
-\begin{proof}
-For each point of the compact image of $c$ choose a convex normal neighborhood $W$ with closure in $\Lambda$,
-carrying a local time function $t$, and a smaller neighborhood $U$ with closure in $W$ such that every
-future null geodesic from a point of $U$ can be continued inside $W$ at least up to the largest
-value of $t$ on $U$; this is possible because null vectors normalized by $\dd t=1$ have uniformly
-bounded spatial components on compact charts. By compactness and continuity, split $c$ at points
-$p_0,\dots,p_n$ so that each subarc is contained in a common $U$; its end points are then causally related
-within $W$. Below, $I^-_W$ and $J^-_W$ denote the chronological and causal pasts relative to $W$. If $p_i=p_{i+1}$, drop the piece; if they are null-related in $W$, use the null
-segment. If $p_i\ll p_{i+1}$ in $W$, follow a future null geodesic from $p_i$ in $W$: it starts in $I^-_W(p_{i+1})$, it
-does not pass through $p_{i+1}$ (otherwise the two points would be null-related in $W$), and at the level
-$t(p_{i+1})$ it is at a point different from $p_{i+1}$, hence outside $J^-_W(p_{i+1})$. Its first crossing of
-$\partial I^-_W(p_{i+1})$ is a point $e$ null-related to $p_{i+1}$ in $W$, and $p_ie$, $ep_{i+1}$ are null segments in $W$.
-Concatenate.
-\end{proof}
-
-\begin{proposition}[one ray per class, decreasing mass]\label{prop:vaidya-dec-count}
-Assume (H$_{\rm dec}$) and work in the universal cover $\tilde\Lambda$ of the equatorial domain, with the receiver
-$\gamma(v)=(v,r_T,\Theta)$, $v\in\mathbb R$, $0<|\Theta|\le\pi$. Then there is exactly one future null geodesic from $o$ to
-$\gamma$ in $\tilde\Lambda$, and it is the unique earliest arrival among all future causal curves in $\tilde\Lambda$ from
-$o$ to $\gamma$.
-\end{proposition}
-
-\begin{proof}
-\emph{Hypotheses of~\cite[Theorem~1.7]{GiannoniMasielloPiccioneMorse}.} The ambient
-$\mathbb R_v\times(0,\infty)\times\mathbb R_\varphi$ is stably causal, $v$ being a time function. By
-Lemma~\ref{lem:vaidya-dec-boundary} the boundary of $\tilde\Lambda$ is smooth, timelike and light-convex. The
-receiver is timelike, since $G(\partial_v,\partial_v)=-wf/q<0$ at $r_T>2\sup m$, and a closed embedding; $o$ is not
-on it. Sublevels of arrival at most $c\ge v_0$ lie in the compact subset
-$K(c)=\big([v_0,c]\times[2m_{\min}(c),R(c)]\times[-\Phi_c,\Phi_c]\big)\cap\{r\ge2m(v)\}$ of the closure, with
-$m_{\min}(c)=\min_{[v_0,c]}m$ and $\Phi_c=\sqrt q\,(c-v_0)/(2m_{\min}(c))$, by $\dd r/\dd v<\frac12$ and
-$|\dd\varphi/\dd v|\le\sqrt w/r$; for $c<v_0$ they are empty. Precompactness in the closure is what GMP
-require~\cite[Definition~1.2]{GiannoniMasielloPiccioneMorse}.
-The space $\mathcal L^+$ is not empty: a radial null segment from $o$ to $r=r_T$, outgoing with
-$\dd r/\dd v=s_+$ bounded below on $[r_0,r_T]$ since $m\le m(v_0)$ there, or ingoing, followed by the null
-curve at $r=r_T$ with $|\dd\varphi/\dd v|=\sqrt{wf/q}/r_T$, bounded below because $r_T>2\sup m$. Every future null
-geodesic from $o$ to $\gamma$ has swept angle exactly $|\Theta|$ (its angular momentum is conserved, and
-$L=0$ cannot reach $\Theta\ne0$), so by Lemma~\ref{lem:vaidya-dec-sturm} it has index zero and a non-conjugate
-end point.
-
-\emph{Count.} Setting~(P) holds with $t=v$, $b=2m$, $s_\pm=-w\pm\sqrt{qw}$ and $a=\sqrt{wf/q}/r$, with the margin
-$\sup b=2\sup m<r_T$, $a(v,r_T)\ge\sqrt{(q-1)f_*/q}/r_T$ with $f_*=1-2\sup m/r_T>0$, and
-$s_-\le-(q-1)-\sqrt{q(q-1)}<0$ on $r\ge r_T$. We reuse only the tail construction, its $H^1$ continuity and
-the contraction in the proof of Proposition~\ref{prop:count}; these do not use global hyperbolicity.
-The outgoing tail from an event of a curve in $\tilde\Lambda$ stays above that curve by
-Lemma~\ref{lem:outermost}, hence in $\tilde\Lambda$, and the ingoing and angular tails stay in $r\ge r_T>2\sup m$;
-continuity is local on the compact images, not uniform up to the boundary. So $\mathcal L^+$ is
-contractible, and the algebraic count at the end of that proof gives exactly one null geodesic
-$\gamma_\Theta$. Non-emptiness was proved above and compactness by $K(c)$; earliest arrival is obtained
-separately below.
-
-\emph{Earliest arrival.} Let $T$ be the time function of~\cite{GiannoniMasielloPiccioneMorse} and
-$Q(z)=\int_0^1(\dd(T\circ z)/\dd s)^2\dd s$, with $T$ the time function chosen there. A curve of $\mathcal L^+$ arriving at
-$\gamma(a)$ satisfies $Q(z)\ge[T(\gamma(a))-T(o)]^2$, with equality when $T\circ z$ is affine, and $T\circ\gamma$ is
-increasing. Reparametrize $\gamma_\Theta$ on $[0,1]$ so that $T\circ\gamma_\Theta$ is affine: it then represents the unique
-critical point of $Q$, with value $[T(\gamma(a_\Theta))-T(o)]^2$, $\gamma(a_\Theta)$ being its arrival. If a causal curve
-in $\tilde\Lambda$ arrived before $\gamma_\Theta$, Lemma~\ref{lem:null-polygon} would give a null broken geodesic $z$ with the
-same arrival $a<a_\Theta$, which after reparametrization with $T\circ z$ affine has $Q(z)<Q(\gamma_\Theta)$. For
-$Q(z)<b<Q(\gamma_\Theta)$, $b$ is not a critical value, since the only critical value exceeds it, and the sublevel
-$\mathcal L^+\cap Q^b$ is not empty, so its zeroth Betti number is at least one; in the Morse relations on
-sublevels~\cite[Theorem~7.1]{GiannoniMasielloPiccioneMorse}, proved in the same setting with boundary, the
-constant term gives (number of critical points of index zero below $b$) $=b_0+s_0\ge1$, while the left
-side is zero, a contradiction. Finally, a causal curve arriving at the same time as $\gamma_\Theta$ is a null pregeodesic,
-otherwise local push-up and the timelike receiver would give an earlier arrival, so it is $\gamma_\Theta$.
-\end{proof}
-
-\begin{lemma}[angular reduction]\label{lem:vaidya-reduction}
-Let $z=(v,r,\Omega)$ be a future causal curve in $\Lambda$ from $o$, absolutely continuous, and
-$\theta=d_{S^2}(\Omega,\Omega_0)\in[0,\pi]$. The planar curve $\bar z=(v,r,\theta)$, in a fixed plane through the center and
-$\Omega_0$, is future causal, lies in $\Lambda$, arrives at angular distance $\theta$ at the same value of $v$, and its
-lifted angle stays in $[0,\pi]$.
-\end{lemma}
-
-\begin{proof}
-The distance to $\Omega_0$ is $1$-Lipschitz on the sphere, so $\theta$ is absolutely continuous with
-$|\theta'|\le|\Omega'|$ almost everywhere, also where $z$ passes through $\Omega_0$ or its antipode. The cone
-$(r'+wv')^2/q+r^2|\Omega'|^2\le wv'^2$ depends on the angular motion only through $|\Omega'|$, and $v,r$ are
-unchanged.
-\end{proof}
-
-\begin{theorem}[the arrival cut for decreasing mass]\label{thm:vaidya-dec}
-Assume (H$_{\rm dec}$) and $\Ehat>0$, and fix a target at radius $r_T>2\sup m$. Let $\gamma$ be a non-radial future null
-geodesic of $G$ from $o$ to that target, contained in $\Lambda$, with terminal swept angle $\delta$.
-\begin{enumerate}
-\item If $\delta\in(0,\pi)$, $\gamma$ is the unique global earliest arrival at the target, up to
-  reparametrization, among all future causal competitors in $\Lambda$, in three dimensions.
-\item If $\delta=\pi$, $\gamma$ is an earliest arrival at the target, not unique, and the target event is its
-  first cut point.
-\end{enumerate}
-Moreover, every segment of a non-radial null geodesic from $o$ contained in $\Lambda$ with swept angle
-greater than $\pi$ is not minimizing, whatever the radius of its end point.
-\end{theorem}
-
-\begin{proof}
-Use the plane through the center, $\Omega_0$ and the target. By Lemma~\ref{lem:vaidya-reduction} every 3D competitor
-reduces to a planar causal curve in the class $\Theta=\delta$ with the same arrival, so by
-Proposition~\ref{prop:vaidya-dec-count} no competitor arrives before $\gamma_\delta$, the planar ray of that class,
-which is therefore a 3D earliest arrival; $\gamma=\gamma_\delta$ by uniqueness in the class. For $\delta<\pi$, let $z$ be a 3D
-earliest arrival: then $\bar z$ is a planar one, hence $\bar z=\gamma_\delta$, whose angle is monotone; since $\bar z$ is
-null, the cone inequality for $z$ forces $|\Omega'|=|\theta'|$ almost everywhere, so the projection of $z$ to the
-sphere has length $\delta$ and is the unique minimizing arc, and $z=\gamma_\delta$. For $\delta=\pi$, the rotations about
-the axis through the center and $\Omega_0$ give a family of distinct earliest arrivals. No earlier event
-of $\gamma$ is a cut point: a chronological advantage at a prefix would propagate to the target by
-push-up, and a second maximal segment to an earlier event, concatenated with the tail of $\gamma$,
-would create a corner that push-up improves, unless the tangents coincide, which by uniqueness
-of geodesics would make the two segments equal. So the target event is the first cut point.
-Beyond $\pi$ the out-of-plane Jacobi field generated by the rotations, proportional to $r\sin\varphi$ in the
-plane, has an interior zero; a variation inside a compact neighborhood of the segment contained
-in $\Lambda$ gives a timelike connection to the end point, and the static line through the end point,
-timelike near it since $f>0$, yields an earlier arrival. This last step is local and needs no
-margin on the radius of the end point.
-\end{proof}
-
-\paragraph{An admissible profile.} Let $q\in\{3/2,2\}$, $m(v)=1+\frac15\big/\big(1+e^{(v-5)/5}\big)$ (units with
-$m_\infty=1$), $v_0=0$, $r_0=6$, $r_T>12/5$. With $s=1/(1+e^{(v-5)/5})$, $-m'=d=\frac1{25}s(1-s)\le\frac1{100}$ and
-$|m''|\le\frac15d$, so $-q<m'<0$, and the bracket in $F$ is at most $-d(1-(4+5/q)d)\le-d/2$; hence
-$F\le(\frac25-\frac5{12})d<0$. For Sturm, $d\le e^{1-v/5}/25$ and $R=6+v/2$. Since
-$H_2(z)=z+z^2(24+40z)/(3+4z)\ge z$ and $Re^{-v/5}$ decreases for $v\ge0$, $Rd\le6e/25<1\le m$, so
-$d<H_2(m/R)$. Since $H_{3/2}(z)=\frac{23}3z^2+\frac{28}3z^3/(\frac32+4z)\ge\frac{23}3z^2$ and $R^2e^{-v/5}$ decreases,
-$R^2d\le36e/25<\frac{23}3\le\frac{23}3m^2$, so $d<H_{3/2}(m/R)$. Hypothesis (H$_{\rm dec}$) holds on the whole
-future, at the threshold $q=3/2$ as well. For $q>3/2$ the bound $H_q(z)\ge(2q-3)z$ gives more room; for a
-fixed profile the admissible launch radii are bounded, but a smaller amplitude admits any finite
-$r_0$.
-
-The statement concerns null geodesics of $G$, the arrival extremals, not arbitrary rail curves, and
-it requires the margin $r_T>2\sup m$ on the receiver. A mass that becomes exactly constant makes the
-boundary null in the future and is not covered by this argument; neither is a mass whose
-derivative changes sign, where the boundary is partly spacelike.
 
 % ======================================================================
 \section{Conformal Kerr: a barrier, and small spin}
@@ -2852,7 +2419,7 @@ theorem~\ref{thm:single-max}, identity (app-g) of Paper~II gives for each half-a
   J_i'(x)=-\frac1{\sqrt{y_i}}\int_0^1g'\,\dd u
   +2\sqrt{y_i}\int_0^1g''(x+y_iu^2)(1-u^2)\,\dd u-\frac{g(V_i)}{2y_i^{3/2}} .
 \]
-For $q\ge3/2$, $g'>0>g''$ (Paper~II, part (v)), so $J=J_0+J_f$ is strictly decreasing on
+For $q\ge3/2$, $g'>0>g''$ (Paper~II, proof of part~(v)), so $J=J_0+J_f$ is strictly decreasing on
 $(0,V_f)$. It tends to $+\infty$ as $x\to0$ and to $-\infty$ as $x\to V_f$, through the term
 $-g(V_f)/\sqrt{y_f}$. Hence $\dd\Phi_+/\dd x$ has one zero $x_{\rm pk}$, with
 $\dd^2\Phi_+/\dd x^2=J'(x_{\rm pk})/\sqrt{x_{\rm pk}}<0$. Applied to a single term, the same
@@ -3175,7 +2742,7 @@ For $a=0$, Theorem~\ref{thm:angle} certifies the exact arrival extremals underly
 adiabatic expressions of Papers~I--II whenever $q\ge3/2$ throughout and the swept angle is
 less than $\pi$. This concerns minimality of the exact
 extremal, not the accuracy or exact optimality of its first-order approximation; the expansion of
-the minimizer itself is in section~\ref{sec:adiabatic-min}. For the
+the minimizer itself is in section~\ref{S-sec:adiabatic-min}. For the
 proper-time branch, Theorem~\ref{thm:tau-P} certifies the continuation to a fixed target of a
 unique, non-degenerate frozen minimizer below the escape barrier. A slow family may be
 treated on a fixed time window provided global bounds supply a uniform strict barrier
@@ -3222,7 +2789,7 @@ $\eta_{\rm d}=4$ and for an increasing factor. Theorem~\ref{thm:tau-P} does not 
 variations with explicit data are treated in section~\ref{sec:tau-var-finite}.
 \end{remark}
 
-\subsection{Finite variations of the factor: explicit examples}
+\subsection{Finite variations of the factor}
 \label{sec:tau-var-finite}
 Theorem~\ref{thm:tau-P} does not quantify $\varrho$. For explicit data the selection can be proved
 for finite variations of $A$, including a pulse of amplitude $1/2$ and a drop from $1$ to $1/2$. In this
@@ -3244,46 +2811,13 @@ $R_A'=(A^2/\sqrt2)\sqrt N$ and
 In the coordinates $(R_A,\varphi)$ the frozen metric $h_\tau$ is $\dd R_A^2+\rho_A^2\dd\varphi^2$; by
 \eqref{eq:tsvar-warp} it dominates the Euclidean metric $\dd R_A^2+R_A^2\dd\varphi^2$.
 
-\subsubsection*{A pulse at a small separation}
-\begin{theorem}[global selection for a spherical pulse]\label{thm:tau-var-pulse}
-Let $\delta=1/50$ and $A_\tau=1-\frac12\sin^2(\pi\eta/\tau)$ on $[0,\tau]$, $A_\tau=1$ afterwards. For every
-$\tau>0$ the proper-time global minimizer is unique among all three-dimensional rail curves, as a curve
-parametrized by the clock. Its arrival time $T(\tau)$ is in $C^1((0,\infty))$, and there is exactly one
-$\tau^*$ with $T(\tau^*)=\tau^*$, with
-\[
-  \frac{10}{61}<\tau^*<\frac{4000}{24253},\qquad T'(\tau^*)-1<-\frac7{10}.
-\]
-The minimizer crosses the end of the pulse for $\tau<\tau^*$ and arrives before it for $\tau>\tau^*$. The two
-reflected orientations of the target have the same arrival time and threshold.
-\end{theorem}
-
-\begin{proof}[Structure of the proof]
-The argument is that of Theorems~\ref{thm:tau-eq-unique} and~\ref{thm:tau-eq-sector}, without the magnetic term and
-with new constants. (1) \emph{Localization}: every minimizer stays in a thin shell around $r=6$, arrives at a clock
-in $(4/27,1/5)$, and ends within $1/5$ of the tangential heading; only $1/2\le A\le1$ is used. (2)
-\emph{Uniqueness}: on the rectangle of arrival clocks and terminal headings, explicit bounds on the coefficients
-of the variational equations give the hypotheses of the triangular criterion (Lemma~\ref{lem:tau-eq-triang}), so
-the backward shooting map has at most one zero. (3) \emph{Sector change}: at every zero of $T(\tau)-\tau$ the
-dilation argument gives $T'-1<-7/10$, so the zero is unique, and closed-form bounds on the mean angular speed
-enclose $\tau^*$. The constants are in section~\ref{S-sec:supp-ts-examples} of the supplementary material.
-\end{proof}
-
-\begin{corollary}[an explicit radius of selection]\label{cor:tau-var-rho}
-Let $\delta=1/50$ and $A_0=3/4$, so $q_0=32/9$. Every $A$ with $\|A-3/4\|_{C^1_b([0,\infty))}<1/4$ has a unique
-proper-time global minimizer among all three-dimensional rail curves, and its clock costate obeys
-$\|p_\eta\|_{L^\infty([0,T])}\le\frac{25}{97}\|A'\|_\infty\le\frac13\|A'\|_\infty$; the last inequality is strict if
-$\|A'\|_\infty>0$, and $p_\eta\equiv0$ if $A$ is constant. Thus $\varrho=1/4$ is admissible in item~(1) of Theorem~\ref{thm:tau-P} for this reference, with the backward
-shooting map on $Q$ in place of $\Phi_A$.
-\end{corollary}
-
-\begin{proof}
-Steps 1--2 of the previous proof use only $1/2\le A\le1$ and
-$T\,|(2/A+A/(3-A^2))A'(T)|\le46/7$ for $T\in[3/25,21/100]$; the factor in brackets is at most $46/11$, so
-$|A'|\le1100/147$ suffices, and here $|A'|<1/4$. On the shell $f\le17/25$, $N\le50/33$ and $T<1/5$; writing
-the equation of Proposition~\ref{prop:tau-pmp} as $p_\eta'=b_0+b_1p_\eta$, $p_\eta(T)=0$, and putting $d=\|A'\|_\infty<1/4$, one has
-$|b_0|\le\frac54d$ and $|b_1|\le\frac35d$. Gr\"onwall gives
-$\|p_\eta\|_{L^\infty([0,T])}\le\frac d4e^{3d/25}\le\frac{25}{97}d\le\frac d3$, using $e^{3/100}\le100/97$.
-\end{proof}
+\subsubsection*{Explicit examples}
+For $\delta=1/50$ the sinusoidal pulse $A=1-\frac12\sin^2(\pi\eta/\tau)$ on $[0,\tau]$, $A=1$ afterwards, has a unique
+global minimizer for every duration $\tau$, with a single transversal change of sector (Theorem~\ref{S-thm:tau-var-pulse}), and for $A_0=3/4$ the radius $\varrho=1/4$ is
+admissible in Theorem~\ref{thm:tau-P} (Corollary~\ref{S-cor:tau-var-rho}). For $\delta=\pi/2$ the cubic drop of the factor from
+$1$ to $1/2$, of duration $1/20000$ and translated by a delay $d$, has a unique minimizer if it occurs early enough,
+none if it occurs late enough, and a first contact with the escape price in between (Theorem~\ref{S-thm:tau-var-drop}). Statements and proofs are in
+section~\ref{S-sec:supp-ts-examples} of the supplementary material.
 
 \subsubsection*{Structure in the separation}
 \begin{proposition}[the escape threshold in the separation]\label{prop:tau-var-delta}
@@ -3312,14 +2846,7 @@ factor, and keeping $A$ constant until after both arrivals and then raising it s
 non-decreasing, non-constant factor with the same two minimizers, since every competitor costs at
 least the frozen length.
 
-\subsubsection*{A drop at a large separation}
-Let $\delta=\pi/2$ and, for $d\ge0$ and $\epsilon>0$,
-\[
-  A_{d}(\eta)=\begin{cases}1,&\eta\le d,\\ 1-\frac12(3z^2-2z^3),\ z=(\eta-d)/\epsilon,&d\le\eta\le d+\epsilon,\\
-  \frac12,&\eta\ge d+\epsilon,\end{cases}
-\]
-a non-increasing $C^1$ factor. Write $m_d$ for the infimum and $B_d=D_\downarrow(0,6)+R_{1/2}(6)$ for the escape
-price. Since the family is ordered by translation in $d$, $m_d$ and $B_d$ are non-decreasing in $d$.
+\subsubsection*{Minimizers for a non-increasing factor}
 
 \begin{lemma}[a single periastron]\label{lem:tau-var-peri}
 For a non-increasing factor, every minimizer between two points at angular separation $0<\delta\le\pi$ has $p_\eta\ge0$ and $p_r$ vanishes at
@@ -3335,37 +2862,6 @@ $p_r'=(\omega_r-\gamma\omega)+\gamma p_\eta>0$, and if $\gamma<0$ then $p_r'=\om
 crossed upwards, so there is at most one; as $\dot r$ has the sign of $p_r$ and the radial end points
 coincide, there is exactly one.
 \end{proof}
-
-\begin{theorem}[finite drops at a large separation]\label{thm:tau-var-drop}
-Let $\epsilon=1/20000$.
-\begin{enumerate}
-\item For $0\le d\le1/20000$ there is a unique proper-time global minimizer among all three-dimensional
-  rail curves, as a curve parametrized by the clock. More generally this holds for every
-  $A\in C^1$ with $1/2\le A\le1$ and $A=1/2$ after a clock $h$, $0\le h\le10^{-4}$.
-\item For $d\ge10^7$, $m_d=B_d$ and no rail curve attains it; this holds for every
-  $0<\epsilon\le1/100$.
-\item The first parameter $d_*$ with $m_{d_*}=B_{d_*}$ satisfies $1/20000<d_*<10^7$. For $d<d_*$ the value is
-  below $B_d$ and a minimizer exists; at $d_*$ an interior minimizer exists and ties with the escape price.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}[Structure of the proof]
-(1) After the layer the problem is frozen at $A=1/2$; its value is smooth, with a controlled Hessian, on a small
-rectangle around the launch point, and every minimizer leaves the layer on the graph of minus its gradient. Through
-a layer of duration $h\le10^{-4}$ the backward canonical flow is so close to the identity that the map from
-states on that graph to launch states is injective; so all minimizers share their state and covector at the
-clock $h$, and hence coincide. (2) Waiting costs, so a minimizer of cost at most $B_d$ is close to $r=2M$ when the
-factor drops, with a small angular momentum, and cannot sweep $\pi/2$; this is the mechanism of
-Theorem~\ref{thm:tau-var-late}, here with sharper constants. (3) $m_d$ and $B_d$ are continuous in $d$, and the
-minimizers for bounded $d$ form a compact family, which gives the first contact. The constants and the
-details are in section~\ref{S-sec:supp-ts-examples} of the supplementary material.
-\end{proof}
-
-Not proved: uniqueness for $1/20000<d<d_*$, the uniqueness of the contact with $B_d$, monotonicity of
-$m_d-B_d$, and the fold of the continued interior extremals seen in Remark~\ref{rmk:tau-var-num}.
-The threshold $10^7$ is far from the numerical values: it closes non-attainment analytically for all
-sufficiently late drops. The numerical family of Remark~\ref{rmk:tau-var-num} is not identified with the
-drop above, so its numbers do not transfer.
 
 \paragraph{Late changes: the comparison that decides.}
 For a late drop of the conformal factor, compare the frozen value $C_0$ with
@@ -3454,151 +2950,20 @@ tying with $B_d$, and Theorem~\ref{thm:escape} gives $m_d=B_d$.
 
 No constant depends on the shape of the drop or on a bound for $A'$; $\epsilon$ enters only through $g$. For
 $M=1$, $\Ehat=\sqrt2$, $r_0=r_f=6$, $\delta=\pi/2$, $A_0=1$, $A_\infty=1/2$ and $\epsilon\le1/100$ the sharper estimates of
-part~(2) of Theorem~\ref{thm:tau-var-drop} give $D=10^7$.
+part~(2) of Theorem~\ref{S-thm:tau-var-drop} give $D=10^7$.
 
 \subsection{Adiabatic expansions of the minimizers}
-\label{sec:adiabatic-min}
 Papers~I and~II give the first-order response of an extremal to a slowly varying background at
 fixed launch data and fixed charges (Theorem~I.5 of~\cite{PaperOne}; \cite{PaperTwo}, section
-`Complete first-order response and true-flow validation', where the on-shell part alone is shown
-not to be the first-order response), and Paper~II converts it to fixed spatial end points through
-the floating charge (\cite{PaperTwo}, section `Fixed-charge and fixed-endpoint perturbations').
-These are statements about extremals. The selection theorems of this paper say when the extremal
-with fixed end points is the global minimizer; smooth dependence on the slow parameter then gives
-an expansion of the minimizer itself, uniform in time.
+`Complete first-order response and true-flow validation'), and Paper~II converts it to fixed spatial end points
+through the floating charge (\cite{PaperTwo}, section `Fixed-charge and fixed-endpoint perturbations'). These are
+statements about extremals. When a selection theorem of this paper identifies the extremal with fixed end points as
+the global minimizer, smooth dependence on the slow parameter gives an expansion of the minimizer itself, uniform in
+time and through turning points: under regularity, non-degeneracy and selection hypotheses the global minimizer is
+unique, and its first-order term is the sum of the fixed-launch response, a Jacobi field that re-selects the launch,
+and the shift of the arrival time (Proposition~\ref{S-prop:adiabatic-min}). The statement, its proof and the regimes
+in which the selection hypothesis is proved are in section~\ref{S-sec:adiabatic-min} of the supplementary material.
 
-Let $\chi$ be the clock of the drift ($\eta$ for the conformal factor, $v$ for the Vaidya mass) and
-consider a family $p_\varepsilon(\chi)=\bar p(\varepsilon(\chi-\chi_0))$ of factors or masses, with
-$\bar p\in C^2$, on a fixed window $[\chi_0,\chi_0+H]$; the value at the launch does not depend on
-$\varepsilon$, and $\varepsilon$ ranges over an interval containing $0$, possibly one-sided. Write the
-normal extremals as $Y(\chi;b,\varepsilon)$, solutions of the extremal system $\dot Y=X_\varepsilon(Y)$
-with independent initial data $b$, at absolute time $\chi$, and let $\Phi(b,T;\varepsilon)$ collect the
-end-point conditions at $\chi_0+T$ together with, on the proper-time branch, the transversality
-$p_\eta(T)=0$. For the planar arrival $b$ is the launch direction; for the proper-time branch with a
-varying factor $b=(\psi_{\rm in},p_{\eta,{\rm in}})$.
-
-\begin{proposition}[expansion of the minimizer]\label{prop:adiabatic-min}
-Let $z=(b,T)$ and assume:
-\begin{enumerate}
-\item[(R)] on a compact neighborhood of the reference extremal, away from the boundary of the
-  domain and from a vanishing spatial costate, the extremal flow and its launch parametrization
-  are well posed, the shooting map $\Phi$ is jointly $C^1$ in $(z,\varepsilon)$ and the frozen launch
-  map is $C^2$ in $b$; $X_\varepsilon=X_0+\varepsilon X_1+O(\varepsilon^2)$ uniformly, with $X_0$ of
-  class $C^2$ and $X_1$ locally Lipschitz, and the launch data have the same expansion, uniformly
-  for $b$ near $b_0$, with a locally Lipschitz first-order coefficient;
-\item[(N)] $\Phi(z_0;0)=0$, $0<T_0<H$, and $D_z\Phi(z_0;0)$ is invertible;
-\item[(S)] for every small $\varepsilon$ in the range, a global minimizer to the fixed target exists,
-  and the shooting data of every global minimizer lie in a fixed neighborhood $U$ of $z_0$
-  contained in the neighborhood of local uniqueness of the zeros of $\Phi$ given by (N).
-\end{enumerate}
-Then the global minimizer is unique up to reparametrization, its data are the only zero
-$z(\varepsilon)$ of $\Phi(\cdot\,;\varepsilon)$ in $U$, $z(\varepsilon)=z_0+\varepsilon z_1+O(\varepsilon^2)$
-with $z_1=(b_1,T_1)=-D_z\Phi(z_0;0)^{-1}\partial_\varepsilon\Phi(z_0;0)$, and, with
-$\chi_s=\chi_0+sT_0$,
-\[
-  Y\big(\chi_0+sT(\varepsilon);b(\varepsilon),\varepsilon\big)
-  =Y_0(\chi_s)+\varepsilon\Big[V(\chi_s)+D_bY(\chi_s)\,b_1+sT_1\,X_0\big(Y_0(\chi_s)\big)\Big]
-  +O(\varepsilon^2)
-\]
-uniformly in $s\in[0,1]$, turning points included. Here $V=\partial_\varepsilon Y$ at fixed $b$ and
-fixed absolute time is the fixed-launch response, and $D_bY\,b_1$ is a solution of the homogeneous
-variational equation of the frozen extremal system.
-\end{proposition}
-
-\begin{proof}
-For $\bar p\in C^2$ and $\chi$ in the window,
-$p_\varepsilon=\bar p(0)+\varepsilon(\chi-\chi_0)\bar p'(0)+O(\varepsilon^2)$ and
-$p_\varepsilon'=\varepsilon\bar p'(0)+O(\varepsilon^2)$, and both are jointly $C^1$ in $(\chi,\varepsilon)$.
-The arrival geodesic equations and the proper-time systems of Pontryagin's principle used in this
-paper (Proposition~\ref{prop:tau-pmp} for the conformal factor) involve the profile and its first
-derivative only, which gives (R) in the cases considered here. Let $V$ solve the linearized
-equation $\dot V=DX_0(Y_0)V+X_1(Y_0)$ with the linearized launch. For $b$ near $b_0$ the
-difference $Y-Y_0-\varepsilon V$ satisfies an equation whose source is $O(\varepsilon^2)$ on the
-compact neighborhood, and Gr\"onwall gives $O(\varepsilon^2)$ uniformly on the window and in $b$;
-since $V$ is locally Lipschitz in $b$, replacing $b_0$ by $b_0+O(\varepsilon)$ in $\varepsilon V$ costs
-$O(\varepsilon^2)$;
-the same bound holds for $\Phi$. With (N) and the $C^1$ implicit function theorem, $\Phi$ has a
-unique zero $z(\varepsilon)$ in $U$ and $z(\varepsilon)-z_0=O(\varepsilon)$; inserting this in
-$0=D_z\Phi(z_0;0)[z(\varepsilon)-z_0]+\varepsilon\partial_\varepsilon\Phi(z_0;0)+O(\varepsilon^2)$ gives
-$z_1$ with an $O(\varepsilon^2)$ remainder, without a second-order implicit function theorem. A global
-minimizer is an extremal with data in $U$, by (S), hence is this zero. The chain rule at fixed
-absolute time splits the first-order term into the fixed-launch response, the variation of the
-initial data and the shift of the arrival time. The remainder is uniform because the clock $\chi$
-does not degenerate at a turning point, where only $r$ does.
-\end{proof}
-
-\begin{remark}[relation with Papers~I and~II]\label{rmk:adiabatic-papers}
-On a common sub-arc on which $|\dd r_0/\dd\chi|\ge c>0$, the shape variation at fixed radius is
-$\delta\varphi|_r=\delta\varphi|_\chi-(\dot\varphi_0/\dot r_0)\,\delta r|_\chi$, and the time-shift term drops
-out because it is tangent to the path. With the same fixed-charge launch convention, the part
-coming from $V$ is the fixed-charge response of Papers~I and~II, with its off-shell source. On the
-arrival branch, with the frozen costate normalization fixed and the angular charge $J$ a regular
-launch coordinate, the part coming from $D_bY\,b_1$ is the floating-charge term of Paper~II. On the
-proper-time branch it also contains the variation $p_{\eta,{\rm in},1}$ of the initial clock costate, which
-is in general non-zero for a varying factor; all independent shooting variables must be retained.
-In the spherical case with fixed normalization, $J=C(r_0)\sin\alpha$, so a tangential launch is not
-parametrized regularly by $J$ and the launch angle must be kept; in general the criterion is the
-regularity of the charge map. In the radial representation the coefficients may lose uniformity at
-a turning point; in time they do not. Reconstructing the two spectral formulas in $r$ across a
-periastron still requires their matching, and the proposition does not by itself place the
-first-order term in a given class of transcendental functions. In a numerical example
-(arrival branch, $a=0$, $A=A_0[1+\varepsilon(\eta-\eta_0)/M]$, $q_0=2$, $r_0=r_f=6M$, $\delta=0.8\pi$,
-periastron at $4.17M$) the residual of the expansion decreases as $\varepsilon^{2.03}$ uniformly along the
-path, including the periastron, and the fixed-launch response alone misses the target at first
-order; on the ingoing arc away from the periastron the largest fixed-end-point shape coefficient
-is about fifteen times the largest fixed-launch one. These are floating-point observations, not
-certified.
-\end{remark}
-
-\begin{remark}[where hypothesis (S) holds]\label{rmk:adiabatic-selection}
-The global statements below are made for smooth profiles $\bar p$, the setting of the theorems they
-invoke; the expansion itself needs only $\bar p\in C^2$. Choose the window with $T_0<H$; then
-$T(\varepsilon)<H$ for small $\varepsilon$, and for an earliest arrival a competitor that could beat it
-reaches the target before $\chi_1=\chi_0+H$ and sees the profile only on the window. A profile can
-therefore be extended beyond $\chi_1$ to meet the conditions that a theorem asks at every future
-time; the extension may change later rays and arrivals, but not the earliest arrival before
-$\chi_1$. This argument does not apply to the proper time, where a late competitor may cost less.
-
-On the arrival branch with $a=0$, (S) holds by Corollary~\ref{cor:finite-window} when $q\ge q_{\min}>1$
-on the perturbed duration and the radii are below $R(q_{\min})$; a linearly growing factor is
-admissible on a window, but not under Theorem~\ref{thm:angle} on the whole future. For Vaidya with
-a slowly accreting mass, $\varepsilon\ge0$ and $\Ehat^2\ge3/2$, it holds by
-Theorem~\ref{thm:vaidya-antipodal-cut}, after a smooth non-decreasing extension of the mass
-($m_{\rm ext}$ defined as $u_{\rm ext}$ below), provided the shooting segment stays in the domain and
-arrives within the window. For a decreasing mass it holds by Theorem~\ref{thm:vaidya-dec} for
-profiles that satisfy (H$_{\rm dec}$), together with its domain, Sturm and target conditions, on
-the whole future. In these spherical cases the swept angle is below $\pi$, longer classes are
-excluded, and the uniqueness of the ray in its class identifies the zero with the first arrival.
-On the proper-time branch it holds by Theorems~\ref{thm:tau-P} and~\ref{thm:vaidya-P}, under their
-global bounds; slowness alone does not supply the barrier margin.
-
-On the equator with spin, (S) holds by Theorem~\ref{thm:kerr-eq}(ii) or~(iii), applied in full,
-when $q\ge5/2+\kappa$ on the window for some $\kappa>0$, the spin is in the stated range, the
-end points are at admissible radii with $r_f>2M$, and the target is not at a tie. Let $u=A^2/\Ehat^2$,
-so that $u\le1/(5/2+\kappa)$ on the window, and fix a collar length $L>0$ in units of the clock,
-independent of $\varepsilon$, and $c\in C^\infty([0,1])$ with $0\le c\le1$, $c=1$ near $0$ and $c=0$
-near $1$. Set $u_{\rm ext}=u$ up to $\chi_1$,
-\[
-  u_{\rm ext}(\chi_1+t)=u(\chi_1)+\int_0^tc(s/L)\,u'(\chi_1+s)\,\dd s,\qquad 0\le t\le L,
-\]
-and $u_{\rm ext}$ constant for $t\ge L$. It coincides with $u$ near $\chi_1$ and is as regular as $u$;
-$u_{\rm ext}'=cu'=O(\varepsilon)$, $u_{\rm ext}''=L^{-1}c'u'+cu''=O(\varepsilon)$, and the total increment is
-$O(\varepsilon L)$. For small $\varepsilon$ the extensions keep $q>5/2$ with a common bound $u_*<2/5$,
-which serves for the timelike field in the proof of Proposition~\ref{prop:kerr-class}, and the jet
-conditions of Proposition~\ref{prop:kerr-Kvar} hold at every time; a small negative part of
-$u_{\rm ext}''$ is allowed. In the extended problem the two adjacent classes have shooting branches
-given by the implicit function theorem, with arrival times $T^\pm_\varepsilon\to T^\pm_0$, and the theorem
-identifies them with the earliest arrivals of their classes and restricts the global candidates to
-them; since $T^+_0\ne T^-_0$ the order is kept for small $\varepsilon$. The winner arrives before
-$\chi_1$, so it is the earliest arrival of the original problem. In case~(iii) the selection refers
-to the auxiliary first-arrival problem for $G$, whose competitors may enter the ergoregion; its
-identification with the minimum among the physical rails requires an exterior minimizer as in
-Corollary~\ref{cor:kerr-rails}, a condition that persists for small $\varepsilon$ when the frozen
-winning segment has a positive margin from $r=2M$. Case~(ii) has no such difference.
-
-Not covered here: $2\le q<5/2$ and spins beyond the bands on the equator; three-dimensional rotation
-with a varying factor; windows of length $O(\varepsilon^{-1})$; and targets at a tie.
-\end{remark}
 
 % ======================================================================
 \section{The proper-time branch on the equator, with spin}
@@ -3823,7 +3188,7 @@ tangent separation.
 \end{proof}
 
 Below $q=3/2$ the single-maximum conclusion is not valid throughout the parameter family (already
-at $a=0$, Paper~II certifies two maxima for $E^2=1.01$, $r_0=10^4M$), and the selection must compare
+at $a=0$, Paper~II certifies at least two maxima for $E^2=1.01$, $r_0=10^4M$), and the selection must compare
 all branches with $\mathcal B_A$. As
 $a\to0$, $\delta_{\rm ring}\to0$ and $W\to R(r_0)+R(r_f)$, the dive of Theorem~\ref{thm:dive}.
 Figure~\ref{fig:tau-eq-ring} illustrates Theorem~\ref{thm:tau-eq-maxwell}.
@@ -3928,341 +3293,17 @@ $W_{A_0}$; a subsequence parametrized by length converges to the unique equality
 their clocks stay below $\eta_2-\eta_0$, contradicting the divergence above.
 \end{proof}
 
-Where the value function $V(\eta,x)$, the infimum of the cost from $(\eta,x)$ to $x_f$, is
-differentiable off the target, it satisfies the Hamilton--Jacobi--Bellman equation
-\begin{equation}
-  V_\eta+\omega-\sigma_K(\omega\beta-D_xV)=0,\qquad
-  \sigma_K(\xi)=\frac{\sqrt{(\xi\cdot\beta^\sharp)^2+(N-|\beta|^2)|\xi|^2}-\xi\cdot\beta^\sharp}{N-|\beta|^2},
-  \label{eq:tau-eq-hjb}
-\end{equation}
-with $V(\eta,x_f)=0$, or equivalently $\gopt^{-1}(\theta+\dd V,\theta+\dd V)=0$ with
-$\omega+V_\eta\ge0$. With $\mathcal H_\alpha(x,p)=-\omega_\alpha+\sigma_{K_\alpha}(p+\omega_\alpha\beta)$, regular
-characteristics satisfy $\dot X=\partial_p\mathcal H_{A(\eta)}$, $\dot P=-\partial_x\mathcal H_{A(\eta)}$, $P=-D_xV$, and
-$p_\eta=-V_\eta$. More generally, let $U$ be locally Lipschitz on a domain containing all competitors
-under consideration, and suppose that every covector $\xi=(\xi_\eta,\xi_x)$ of its Clarke
-differential~\cite[section~4.7]{Vinter2000} satisfies $|\xi_x+\xi_\eta\beta|\le\sqrt N(\omega+\xi_\eta)$ and $\omega+\xi_\eta\ge0$. If $U(T,x_f)\le0$ for every
-admissible arrival clock (and every target lift, when using the cover), then
-$C(\gamma)\ge U(\eta_0,x_0)-U(T,x_f)\ge U(\eta_0,x_0)$. A candidate $\gamma_*$ is a global minimizer if, in
-addition, $(U\circ\gamma_*)'+\theta(\gamma_*')=0$ almost everywhere and $U(T_*,x_f)=0$.
-
-\begin{theorem}[global selection for finite variations]\label{thm:tau-eq-select}
-Let $A\equiv A_*$ on $[\eta_*,\infty)$, with $q_*=\Ehat^2/A_*^2\ge3/2$, and let $d_*=d_{A_*}(\cdot,x_f)$.
-\begin{enumerate}
-\item \emph{Change after arrival.} If the frozen problem for $A_0$ has a unique minimizer $\gamma_0$,
-  arriving at $T_0$, and $A\equiv A_0$ on $[\eta_0,T_0]$, $A\ge A_0$ afterwards, then $\gamma_0$ is the unique
-  global minimizer.
-\item \emph{Short initial window.} Let $A$ be arbitrary in $[a_*,A_{\max}]$ on $[\eta_0,\eta_*]$, of
-  length $\tau$. Assume that $d_*$ is $C^2$ on a neighborhood of a closed coordinate ball
-  $\bar B_R(x_0)\subset\{r>2M\}$, disjoint from every lift of the target, with unique and attained
-  physical frozen tails; that on
-  $\mathcal D=\{x\in\bar B_R,\ |p+Dd_*(x)|\le s\}$ the quantity $|p+\omega_\alpha\beta|$ is bounded below by
-  $\chi>0$ for $\alpha\in[a_*,A_{\max}]$; and let $V_{\rm loc}$ bound the coordinate speeds of $K_\alpha$ on
-  $\bar B_R$, $M_x,M_p,L$ bound the two components of $(\partial_p\mathcal H_\alpha,-\partial_x\mathcal H_\alpha)$ and
-  its derivative on $\mathcal D$, and $S=\sup|D^2d_*|$, $B_0=1+S$ (here, exceptionally, Euclidean norms
-  in $(r,\varphi)$ and in $(x,p)$).
-  If
-  \[
-    \tau V_{\rm loc}<R/4,\qquad \tau(M_p+SM_x)<s/2,\qquad B_0(e^{L\tau}-1)<1/2,
-  \]
-  then the global minimizer exists and is unique; it crosses $\eta_*$ and its tail is the frozen
-  minimizer. No assumption is made on $A'$.
-\end{enumerate}
-\end{theorem}
-
-\begin{proof}
-(1) Every competitor is admissible for $A_0$ with a cost not larger
-(Lemma~\ref{lem:tau-eq-relax}(4)), hence costs at least the frozen minimum, which $\gamma_0$ attains
-inside the window; equality forces a frozen relaxed minimizer, i.e.\ $\gamma_0$.
-
-(2) Before any first exit from $\bar B_R$, every relaxed curve from $x_0$ has displacement at most
-$\tau V_{\rm loc}<R/4$. Thus no first exit from $B_{R/4}$ is possible before $\eta_*$, and no target lift
-is reachable by that clock. Integrate the characteristics backwards from $X(\eta_*,z)=z$,
-$P(\eta_*,z)=-Dd_*(z)$, for $z\in\Omega:=\bar B_{R/2}(x_0)$. Up to a possible first exit from $\mathcal D$,
-one has $\partial_p\mathcal H\in\partial K$ and hence
-\[
-  |X-z|\le\tau V_{\rm loc}<R/4,\qquad |P+Dd_*(X)|\le\tau(M_p+SM_x)<s/2 .
-\]
-These bounds keep $X$ in $B_{3R/4}$ and exclude a first exit from the tube.
-
-The variational matrix $Y=D_z(X,P)$ starts at $(I,-D^2d_*)^{\mathsf T}$, with norm at most $B_0$. Since
-the canonical flow and its state derivative depend on $A$, not on $A'$, Gr\"onwall gives
-$|D_zX-I|\le k:=B_0(e^{L\tau}-1)<1/2$. Convexity of $\Omega$ yields $|X(\eta,z)-X(\eta,w)|\ge(1-k)|z-w|$.
-Writing $X=z+e_\eta(z)$, the map $z\mapsto x-e_\eta(z)$ is a contraction of $\Omega$ into itself for every
-$x\in B_{R/4}$, because $\|e_\eta\|_\infty<R/4$. Hence the projected field covers $B_{R/4}$ injectively at
-every clock.
-
-Define on the covered region $V(\eta,X(\eta,z))=d_*(z)+\int_\eta^{\eta_*}\omega(1-\beta(\dot X))\,\dd s$.
-Variation of the canonical action, with terminal covector $-Dd_*$, gives $D_xV=-P$ and $V_\eta=\mathcal H$.
-For $v\in K$,
-\[
-  c_A(v)+V_\eta+D_xV\cdot v=\sigma_K(P+\omega\beta)-(P+\omega\beta)\cdot v\ge0,
-\]
-with equality at a unique velocity since $\chi>0$. For an arbitrary competitor with junction
-$y=x(\eta_*)$, the prefix costs at least $V(\eta_0,x_0)-d_*(y)$ and the tail at least $d_*(y)$,
-including non-attained tails approximated by escape curves. The characteristic through $x_0$
-followed by its attained frozen tail has total cost $V(\eta_0,x_0)$. In the equality case the
-prefix solves the unique spatially $C^1$ field and the tail is the unique frozen one.
-\end{proof}
-
-No smallness of the amplitude or of $A'$ is required in~(2); the duration bound depends on the
-frozen field and on the allowed interval $[a_*,A_{\max}]$. For example, a pulse
-$A=A_*-b\sin^2(\pi(\eta-\eta_0)/\tau)$ of fixed allowed depth $b$ has $\|A'\|_\infty=\pi b/\tau\to\infty$.
-
-\begin{corollary}[perturbative equatorial selection]\label{cor:tau-eq-P}
-Let $0<A_0<\Ehat$, $q_0=\Ehat^2/A_0^2$, and $0<\delta<\pi$. Suppose that the frozen equatorial problem has a unique interior
-global minimizer $\gamma_0$, with non-degenerate free-arrival shooting map and cost
-$C_0<\mathcal B_{A_0}(\delta)$. There exists $\varrho>0$ such that $\|A-A_0\|_{C^1_b([\eta_0,\infty))}<\varrho$ gives a
-unique global equatorial minimizer, with shooting data close to those of $\gamma_0$. For
-$A_\epsilon=A_0+\epsilon\alpha$, $\alpha\in C^1_b$,
-\[
-  m_\epsilon=C_0+\epsilon\int_{\eta_0}^{T_0}\frac{A_0f(N_0+1)}{\Ehat}\bigl(1-\beta(\dot x_0)\bigr)\alpha(\eta)\,\dd\eta+o(\epsilon).
-\]
-The frozen hypotheses hold for $q_0\ge3/2$ and $0<\delta<\delta_c$, including unequal radii and, whenever
-$\delta_{\rm tan}<\delta_c$, the tangent separation.
-\end{corollary}
-
-\begin{proof}
-Choose $a_*<A_0$ close enough that $C_0<\mathcal B_{a_*}(\delta)$; this is possible because the ratio of
-the frozen densities tends to one uniformly. Theorem~\ref{thm:tau-eq-exist}, with a slowed frozen
-competitor, supplies minimizers in a common shell and a common finite clock window, and
-compactness brings every minimizer to $\gamma_0$ as $A\to A_0$. The clock equation gives
-$p_\eta=O(\|A'\|_\infty)$, so $\omega-p_\eta$ stays positive on the shell; the normal shooting data are therefore
-compact and approach the reference data. Non-degeneracy and the implicit-function argument of
-Theorem~\ref{thm:tau-P}, restricted to equatorial competitors, identify a unique zero containing
-every global minimizer. At the frozen reference $p_\eta=0$, and $z(A_\epsilon)$ is $C^1$ in $\epsilon$ as in Theorem~\ref{thm:tau-P}. At fixed $p$ the velocity maximizes $p\cdot v-c_A(v)$, with $c_A(v)=\omega_A(1-\beta(v))$, on $K$, and the
-constraint $\beta(v)+\sqrt N|v|_{h_0}=1$ is active; stationarity gives
-$p+\omega\beta=\mu\,D_v\bigl(\beta(v)+\sqrt N|v|_{h_0}\bigr)$, and contracting with $v$, by homogeneity and
-$\mathcal H=0$ at the frozen reference, $\mu=p\cdot v+\omega\beta(v)=\omega$. The derivative of the reduced cost is
-$-\partial_A\mathcal H$ at fixed $p$: the direct term $2A_0f(1-\beta)/\Ehat$ plus the constraint term
-$\omega\,\partial_A(\sqrt N)\,|v|_{h_0}=A_0f(N_0-1)(1-\beta)/\Ehat$, which gives the weight. The strict frozen barrier follows from the corner shortcut below
-$\delta_{\rm ring}$ and from the Maxwell rule above it.
-\end{proof}
-
-As in Theorem~\ref{thm:tau-P}, global $C^1$ closeness may be replaced by closeness on a common
-competitive window, provided global bounds and a uniform strict escape margin already supply that
-window.
-
-\begin{remark}[an example]\label{rmk:tau-eq-example}
-Let $M=1$, $a=1/2$, $\Ehat=\sqrt2$, $r_0=6$, $\eta_0=0$, a target at radius $6$ with $\varphi_f=\pm1/50$, so
-$\delta=1/50$, and $A=1-\frac12\sin^2(\pi\eta/\tau)$ on $[0,\tau]$, $A=1$ afterwards. Write $m_\pm$ for the two
-targets. The following are proved.
-\begin{itemize}
-\item \emph{Early arrival is impossible for $\tau\le7/50$.} Since $|\dot r|^2\le\Delta^2/(r^2g_{\varphi\varphi})<1$
-  and the largest angular speed is that of the circle, $T_+\ge4394/625$ on $r\ge293/50$, so no curve
-  sweeps $1/50$ by then.
-\item \emph{All minimizers arrive early for $1/5\le\tau\le1$.} For $1/5\le\tau\le2/5$, every curve with
-  $T\ge\tau$ costs at least $(5985/23296)\tau>\tau/4$, while the prograde and retrograde circles at $r=6$,
-  run with the actual clock, arrive before $\tau$ and cost less than $\tau/4$. For $2/5\le\tau\le1$, the
-  respective bounds are $57\tau/256\ge57/640$ and $\sqrt{291}/200$, with strict gap
-  $57/640-\sqrt{291}/200>0$. Uniqueness holds for every $\tau$ (Theorem~\ref{thm:tau-eq-unique}).
-\item \emph{Continuity and asymmetry.} $m_\pm$ is continuous in $\tau>0$; $m_+<m_-$ for small $\tau$ and
-  $m_-<m_+$ for large $\tau$.
-\end{itemize}
-For $\tau\le2/5$, the radial speed bound gives $r\ge28/5$ on every crossing prefix; hence $f\ge9/14$,
-$|\beta|<1/25$ and $c_A\ge(315/728)A^2$, while $\int_0^\tau A^2\,\dd\eta=19\tau/32$. The two circles last less
-than $9/50$ and $93/500$, and their cost rates divided by $A^2$ are below $1/2$ and $10/21$. With
-$F(\nu)=\int_0^\nu(1-\frac12\sin^2\pi u)^2\,\dd u$ one has $F(1)=19/32$ and $F(1)-F(1-h)>h-10h^3/3$; taking
-$h=1/10$ and $7/100$ gives $F(9/10)<1/2$ and $F(93/100)<21/40$, hence both circle costs are below
-$\tau/4$ for $\tau\ge1/5$. For $\tau\le1$, instead, $r\ge5$, $f\ge3/5$ and $|\beta|<1/15$ give $c_A\ge(3/8)A^2$;
-the frozen circle length bounds both actual circle costs by $\sqrt{291}/200$, and both durations are
-below $2/5$.
-
-For existence and uniform compactness, the circle gives $m\le U:=\sqrt{291}/200$, whereas
-$\mathcal B_{1/2}(1/50)\ge2R_{1/2}(6)\ge4/\sqrt{97}>U$, by $r(r-2)/\Delta\ge32/97$ on $[4,6]$. A level
-$U<\bar C<\mathcal B_{1/2}$ thus gives a common shell and clock duration $H$ for all competitive curves,
-independently of $\tau$. As $\tau\to\tau_0>0$ the profiles converge in $C^1([0,H])$; compactness gives
-lower semicontinuity of the value, and lifting a fixed minimizing spatial curve with the nearby
-clock gives upper semicontinuity, preserving the target exactly. Hence $m_\pm$ is continuous.
-
-The frozen reference at $A=1$ is unique and non-degenerate: $\delta_{\rm ring}\ge128/(291\sqrt{194})$, which
-exceeds $1/50$.
-In the example the frozen launch has non-zero radial momentum and $\beta$ has only an angular
-component, so the canonical field stays uniformly regular for $\alpha\in[1/2,1]$ in a tube around the
-frozen geodesic. For short windows, rescaling $u=\eta/\tau$ and using this field gives
-$m_\pm=C_0-\tau\int_0^1\mathcal H_{\alpha(u)}(x_0,p_\pm)\,\dd u+O(\tau^2)$, where $\alpha(u)=1-\frac12\sin^2\pi u$. The
-reflected frozen costates have the same radial component and norm, $|p_\pm|^2=N_1\omega_1^2$, and
-$p_\varphi=\pm L$. Put $B=p\cdot\beta^\sharp$ and $h=\mathcal H_\alpha$. For $\alpha<1$, $N_\alpha\omega_\alpha^2<N_1\omega_1^2$, the
-selected root is positive and
-\[
-  (N-|\beta|^2)h^2+2(N\omega+B)h+N\omega^2-|p|^2=0,\qquad
-  \partial_Bh=-\frac{h}{(N-|\beta|^2)h+N\omega+B}<0,
-\]
-the denominator being positive on the selected root. Since $B_+<B_-$, $m_+<m_-$ for sufficiently
-small $\tau$. For long windows, on the common competitive interval,
-$A_\tau(\eta)=1-\pi^2\eta^2/(2\tau^2)+O(\tau^{-4})$ in $C^1$, and the local-window form of
-Corollary~\ref{cor:tau-eq-P} gives
-\[
-  m_\pm=C_0-\frac{\pi^2}{2\tau^2}I_\pm+o(\tau^{-2}),\qquad I_\pm=\int_0^{C_0}(N+1)\,\eta_\pm(\ell)^2\,\dd\ell,
-\]
-with $\ell$ the frozen proper length along the reflected geodesics and $\eta_\pm(0)=0$. Their clocks
-satisfy $\dd\eta_\pm/\dd\ell=1/\omega\pm\beta_\varphi\varphi_+'(\ell)$, so $\eta_->\eta_+$ for $\ell>0$, $I_->I_+$ and $m_-<m_+$
-for sufficiently large $\tau$. At least one equality of the two target costs follows by continuity;
-this is not a Maxwell tie in one problem.
-
-Floating-point diagnostics, not certified: multi-start free-arrival shooting returned one accepted
-solution at each of twelve sampled values of $\tau\in[0.12,0.20]$ in each sense. The reported arrival
-times lie on opposite sides of $T=\tau$ at $\tau=0.160,0.165$ (prograde) and at $\tau=0.170,0.175$
-(retrograde). At every sampled parameter the reported prograde candidate has lower cost than the
-retrograde candidate. The proof of Theorem~\ref{thm:tau-eq-unique} shows that an exact zero of
-the shooting map in the rectangle $Q_s$ of that proof is unique and coincides with the global minimizer, by existence and
-localization of all minimizers. The numerical shooting outputs and their apparent brackets
-remain uncertified diagnostics; no rigorous error bound is assigned to them here. A unique
-transversal sector change, with rational enclosures for the global minimizer, is proved
-analytically in Theorem~\ref{thm:tau-eq-sector}.
-\end{remark}
-
-\subsection{Global uniqueness in the example}
-We keep the data of Remark~\ref{rmk:tau-eq-example}: $M=1$, $a=1/2$, $\Ehat=\sqrt2$, $x_0=(6,0)$, the
-target $x_f=(6,s/50)$ with $s=\pm1$, and $A_\tau(\eta)=1-\frac12\sin^2(\pi\eta/\tau)$ on $[0,\tau]$, $A_\tau=1$
-afterwards; $A_\tau$ is of class $C^1$ and takes values in $[1/2,1]$. On the equator
-$\Delta=r^2-2r+\frac14$, $h_r=r^2/(f\Delta)$, $h_\varphi=\Delta/f^2$, $\beta_\varphi=-1/(r-2)$ and
-$|\beta|^2_{h_0}=1/(r^2\Delta)$. Write $p=(p_r,J)$ for the costate, $J=p_\varphi$, $j=|J|$, $g=A^2/(\sqrt2r)$,
-so that the angular component of $p+\omega\beta$ is $\xi=J-g$, and put
-\[
-  d=N-|\beta|^2_{h_0},\quad a_H=\frac1{dh_r},\quad b_H=\frac N{d^2h_\varphi},\quad k_H=\frac{\beta_\varphi}{dh_\varphi},\quad
-  S=\sqrt{a_Hp_r^2+b_H\xi^2}.
-\]
-The support function in~\eqref{eq:tau-eq-hjb} gives the Hamiltonian
-$\mathcal H=-\omega+S-k_H\xi$, with $\dot r=a_Hp_r/S$ and $\dot\varphi=b_H\xi/S-k_H$. All derivatives in $r$ are
-taken at fixed $(A,p_r,J)$. We use the shell $\mathcal S=\{23/4\le r\le25/4\}$; on it $h_r$ and $|\beta|^2_{h_0}$
-decrease, $h_\varphi$, $f$ and $N$ increase (with $\Delta<(r-1)^2$,
-$(\log h_r)'=3/r-1/(r-2)-2(r-1)/\Delta<(6-4r)/(r(r-1)(r-2))<0$ and
-$(\log h_\varphi)'=2(r-1)/\Delta-4/(r(r-2))>2(r^2-4r+2)/(r(r-1)(r-2))>0$ for $r>2+\sqrt2$), and $184/169\le N\le50/33$, $h_r\ge15625/7293$,
-$184621/3600\le h_\varphi\le268125/4624$, $|\beta|^2_{h_0}\le256/(23^2\cdot349)$. At $r=6$ write
-$c_r(A)=\omega\sqrt{Nh_r}$ and $c_\varphi(A)=\omega\sqrt{Nh_\varphi}$; they increase with $A$, with
-$c_r^2\in[36/1067,72/97]$ and $c_\varphi^2\in[291/352,291/16]$ on $[1/2,1]$, and $c_r/c_\varphi=\kappa_6$ with
-$\kappa_6^2=3456/84681$, $1/5<\kappa_6<203/1000$.
-
-\begin{proposition}[localization]\label{prop:tau-eq-loc}
-Let $\tau>0$ and $s=\pm1$. Every relaxed curve from $x_0$ to any lift of the target with cost at most
-$7/80$ satisfies $23/4<r<25/4$, $\operatorname{Var}\varphi<7/64$ and $T<35/44$; since $m_s\le\sqrt{291}/200<7/80$,
-every global minimizer ends at the principal lift $\varphi_f=s/50$. Every global minimizer is a normal
-rail extremal, with $\varphi$ monotone, and
-\[
-  \begin{array}{l}
-  \tfrac{3}{25}<T<\tfrac{21}{100},\quad |r-6|<\tfrac1{50},\quad |p_r|<\tfrac{63}{2000},\quad
-  \operatorname{sign}J=s,\\[2pt]
-  j>\tfrac89,\quad |p+\omega\beta|_{h_0^{-1}}>\tfrac1{10},\quad |\psi(T)-s\tfrac\pi2|<\tfrac15 .
-  \end{array}
-\]
-Here the representative of the terminal heading is chosen around $s\pi/2$ modulo $2\pi$.
-\end{proposition}
-
-\begin{proof}[Structure of the proof]
-Leaving the shell and returning costs more than $7/80$, by the radial coefficient of the frozen length at
-$A=1/2$, while the circle $r=6$ run with the actual clock costs less; inside the shell the angular coefficient
-bounds the angle, and $\omega$ bounds the duration. A minimizer is a normal extremal; since its radius
-returns to $6$, the radial costate vanishes somewhere, and a force bound on the shell keeps it small. The
-terminal ellipse given by transversality then bounds $j$ from below, so the angular speed is bounded below
-and $\varphi$ is monotone; this bounds $T$, and repeating the steps sharpens the bounds on $p_r$, $j$, $r$ and
-the terminal heading. The constants are in
-section~\ref{S-sec:supp-tk-example} of the supplementary material.
-\end{proof}
-
-\begin{proposition}[late sector]\label{prop:tau-eq-late}
-For $\tau\le\tau_{\rm no}:=1425548384/9363983275\approx0.15224$ no relaxed curve reaches a lift of the
-target by the clock $\tau$; every minimizer crosses $\eta=\tau$. For $\tau\ge1/5$ every minimizer arrives
-before $\tau$.
-\end{proposition}
-
-\begin{proof}
-For $\tau\le1/5$, $|\dot r|<1$ keeps $r\ge29/5$ up to the clock $\tau$, where the largest angular speed
-is the prograde circular one, $|\dot\varphi|\le1/D_+$ with $D_+=\sqrt N\sqrt\Delta/f-1/(r-2)$. On $r\ge29/5$,
-$\sqrt\Delta/f>36/5$, $f\ge19/29$ and $\sqrt N\ge1+(19/116)A^2$, so $D_+>b_*+k_*A^2$ with $b_*=659/95$,
-$k_*=171/145$. The function $z\mapsto1/(b_*+k_*z)$ is convex, hence below its chord on $[1/4,1]$, and
-$\int_0^1(1-\frac12\sin^2\pi u)^2\,\dd u=19/32$; therefore
-$\operatorname{Var}\varphi<\tau K\le1/50$ with $K=374559331/2851096768=1/(50\tau_{\rm no})$. The second statement
-is Remark~\ref{rmk:tau-eq-example} for $1/5\le\tau\le1$, and Proposition~\ref{prop:tau-eq-loc}
-($T<21/100$) for $\tau\ge21/100$.
-\end{proof}
-
-\begin{lemma}[a triangular criterion]\label{lem:tau-eq-triang}
-Let $Q=[T_1,T_2]\times[-\theta_0,\theta_0]$ and $F=(F_1,F_2)\in C^1(Q,\mathbb R^2)$. Suppose that
-$\partial_\theta F_2>0$ on $Q$, that $F_2(T,-\theta_0)<0<F_2(T,\theta_0)$ for every $T$, and that $\det DF>0$ on
-$\{F_2=0\}$. Then $F$ has at most one zero in $Q$.
-\end{lemma}
-
-\begin{proof}
-For every $T$ there is a unique $\theta^*(T)\in(-\theta_0,\theta_0)$ with $F_2(T,\theta^*(T))=0$, and $\theta^*$ is
-$C^1$ with $\theta^{*\prime}=-\partial_TF_2/\partial_\theta F_2$. The zeros of $F$ are the points $(T,\theta^*(T))$ at which
-$\Gamma(T)=F_1(T,\theta^*(T))$ vanishes, and $\Gamma'=\det DF/\partial_\theta F_2>0$.
-\end{proof}
-
-\begin{theorem}[global uniqueness in the example]\label{thm:tau-eq-unique}
-For every $\tau>0$ and each sense $s=\pm1$, the global minimizer of the example is unique, as a
-curve parametrized by the clock up to its arrival.
-\end{theorem}
-
-\begin{proof}[Structure of the proof]
-For $(T,\theta)$ in a rectangle of arrival clocks and terminal headings, integrate the canonical system
-backwards from the target and let $F_s(T,\theta)=(-s\varphi(0),s(r(0)-6))$; by Proposition~\ref{prop:tau-eq-loc}
-every minimizer is a zero. The whole family stays regular in the shell, and $F_2$ has opposite signs on the two
-sides $\theta=\mp1/5$. On the returning shots $F_2=0$ the radial costate is small and has zero mean
-against a weight of bounded ratio. Explicit bounds on the coefficients of the variational system then give
-$\partial_\theta F_2>0$ on the rectangle and $\det DF_s>0$ on $F_2=0$, and Lemma~\ref{lem:tau-eq-triang} allows at most one zero. The constants are in
-section~\ref{S-sec:supp-tk-example} of the supplementary material.
-\end{proof}
-
-The uniqueness argument uses, in addition to the existence and localization premises,
-only that $A\in C^1$ takes values in $[1/2,1]$ and that
-$T|({\log c_\varphi(A(T))})'|\le46/7$ on $[3/25,21/100]$;
-no bound on $A'$ along the trip is needed. The constants used in the proof are
-obtained by rational comparisons. Floating-point checks, not certified, give
-$D_{2\theta}/T\ge0.52$ on the sampled shots in $Q_s$, and
-$\Gamma'\ge0.10$ on the separately sampled radial-return curves $F_2=0$.
-These sampled values are diagnostics, not uniform bounds used in the proof.
-
-\begin{corollary}[the sector change]\label{cor:tau-eq-sector}
-The arrival time $T_s(\tau)$ of the minimizer is continuous in $\tau>0$; $T_s(\tau)>\tau$ for
-$\tau\le\tau_{\rm no}$ and $T_s(\tau)<\tau$ for $\tau\ge1/5$. In particular the minimizer changes sector at
-least once, at a clock $\tau$ with $T_s(\tau)=\tau$ in $(\tau_{\rm no},1/5)$.
-\end{corollary}
-
-\begin{proof}
-Fix $\tau_0>0$ and the unique zero $(T_0,\theta_0)$ of the shooting map.
-Write $A_\tau(\eta)=\alpha(\eta/\tau)$, where
-$\alpha(\nu)=1-\frac12\sin^2(\pi \nu)$ for $0\le \nu\le1$ and $\alpha(\nu)=1$ for $\nu\ge1$.
-Since $\alpha'(1)=0$, the profile is jointly $C^1$ in $(\eta,\tau)$ for $\tau>0$,
-with $\partial_\tau A_\tau=-(\eta/\tau^2)\alpha'(\eta/\tau)$.
-The regular canonical flow and its terminal data therefore make $F_s$
-jointly $C^1$ in $(T,\theta,\tau)$ near this zero.
-The zero is in the interior of $Q_s$ by Proposition~\ref{prop:tau-eq-loc},
-and $\det D_{(T,\theta)}F_s>0$ by the proof of Theorem~\ref{thm:tau-eq-unique}.
-The implicit-function theorem gives a local $C^1$ branch of zeros.
-For each nearby $\tau$, a global minimizer exists, lies in $Q_s$ and is a zero;
-the same proof shows that there is at most one zero in $Q_s$.
-Thus the local branch is precisely the branch of global minimizers.
-In particular $T_s$ is continuous at $\tau_0$ (indeed $C^1$).
-The signs follow from Proposition~\ref{prop:tau-eq-late}, and the intermediate-value
-theorem gives a sector change in $(\tau_{\rm no},1/5)$.
-\end{proof}
-
-\begin{theorem}[a single transversal sector change]\label{thm:tau-eq-sector}
-For each sense $s$, $T_s\in C^1((0,\infty))$ and there is exactly one $\tau_s^*>0$ with $T_s(\tau_s^*)=\tau_s^*$:
-the minimizer crosses $\eta=\tau$ for $\tau<\tau_s^*$ and arrives before $\tau$ for $\tau>\tau_s^*$. The change is
-transversal, $T_s'(\tau_s^*)-1<-49/71$, and
-\[
-  \tfrac{159}{1000}<\tau_+^*<\tfrac{161}{1000}<\tfrac{169}{1000}<\tau_-^*<\tfrac{172}{1000}.
-\]
-\end{theorem}
-
-\begin{proof}[Structure of the proof]
-Corollary~\ref{cor:tau-eq-sector} gives $T_s\in C^1$ and at least one zero of $\Theta_s=T_s-\tau$ in
-$(\tau_{\rm no},1/5)$. At a zero $A(T)=1$, which sharpens all bounds. Along the diagonal $T=\tau$ a
-dilation of the clock leaves the profile and the terminal datum unchanged, and gives the derivative
-$\Gamma_T+\Gamma_\tau$ of the angular miss on the returning shots, bounded below, while $\Gamma_T$ is bounded above;
-hence $\Theta_s'<-49/71$ at every zero, which is therefore unique and transversal. At the zero
-$1/50=\tau\int_0^1s\dot\varphi\,\dd \nu$; chord and Jensen bounds for the mean angular speed, concave in $A^2$,
-enclose $\tau_\pm^*$. The constants are in
-section~\ref{S-sec:supp-tk-example} of the supplementary material.
-\end{proof}
-
-The proof uses the self-similar form $A_\tau=\alpha(\eta/\tau)$ with $\alpha(1)=1$, $\alpha'(1)=0$, and the mean
-$\int_0^1\alpha^2=19/32$; it is not claimed for other families of profiles. Between $\tau_+^*$ and $\tau_-^*$ the
-prograde minimizer already arrives early while the retrograde one still crosses the pulse; this is
-not a statement about the order of the two costs. Floating-point root-finding (not certified)
-gives $\tau_+^*\approx0.160195$ and $\tau_-^*\approx0.170226$, with $T_s'-1\approx-1.10$ and $-1.09$, consistent with the
-theorem.
+\paragraph{Global selection, and an example.} A verification inequality for the value function, stated through
+Clarke differentials, gives global selection for finite variations of the factor on the equator in two regimes:
+preservation of a unique frozen minimizer when the factor agrees with its frozen value until the frozen arrival and
+is no smaller afterwards; and selection through a short initial window followed by a constant factor with
+$q_*\ge3/2$, under explicit regularity and duration conditions and with no assumption on $A'$
+(Theorem~\ref{S-thm:tau-eq-select}); a perturbative corollary gives an explicit first variation of the cost
+(Corollary~\ref{S-cor:tau-eq-P}). For the sinusoidal pulse $A=1-\frac12\sin^2(\pi\eta/\tau)$ on $[0,\tau]$, $A=1$ afterwards, with $M=1$,
+$a=1/2$, $\Ehat=\sqrt2$, end points at radius $6$ and $\delta=1/50$, the minimizer is unique for every duration of the pulse and each sense, and it changes sector exactly
+once, transversally, at different durations for the prograde and the retrograde target
+(Theorems~\ref{S-thm:tau-eq-unique} and~\ref{S-thm:tau-eq-sector}). Statements and proofs are in
+section~\ref{S-sec:supp-tau-eq-select} of the supplementary material.
 
 Not proved here: global uniqueness for general time-dependent profiles, the regime
 $1<q<3/2$, and the comparison with three-dimensional competitors, for which
@@ -4554,8 +3595,8 @@ Theorem~\ref{thm:vaidya-P} selects the minimizer only for masses close to a cons
 accretion, the question is decided, as for the conformal factor, by comparing the cost of the interior
 candidates with the cost of escaping: late accretion leaves the frozen minimizer in place
 (Theorem~\ref{thm:vaidya-late}), early accretion beyond the frozen critical separation leaves no
-minimizer (Theorem~\ref{thm:vaidya-early}), and in between there is a last contact with the escape price
-(Theorem~\ref{thm:vaidya-contact}). Throughout, $\Ehat>1$, $m\in C^1$ is non-decreasing with
+minimizer (Theorem~\ref{S-thm:vaidya-early}), and in between there is a last contact with the escape price
+(Theorem~\ref{S-thm:vaidya-contact}). Throughout, $\Ehat>1$, $m\in C^1$ is non-decreasing with
 $0<m_0\le m\le m_1$, $r_0,r_f>2m_1$ and $0<\delta<\pi$; $V_m(\delta)$ denotes the infimum and $B_m$ the escape price of
 section~\ref{sec:vaidya-escape}.
 
@@ -4573,38 +3614,6 @@ As for Proposition~\ref{prop:tau-budget}: the cost depends only on the radial pr
 same $s$ and strictly smaller angular speed lies in the interior of the translated body $K$. A surplus of
 budget would give a minimizer that is not a rail on a set of positive measure.
 \end{proof}
-
-\begin{lemma}[the clock costate under accretion]\label{lem:vaidya-q}
-If $m'\ge0$, then $0\le p_v<\omega$ along every minimizer.
-\end{lemma}
-
-\begin{proof}
-$p_v'=-m'\,\partial_m(h-\omega)$ with $\partial_m(h-\omega)=(2/r)B$, $B=-p_r/2+h/(2w)+1/\Ehat$, $x=\sqrt w\in(0,\Ehat)$.
-Where $p_v\ge0$, $0<h\le\omega$ ($h>0$ because $p\ne0$, since $J\ne0$ by Proposition~\ref{prop:vaidya-budget}). If $p_r\le0$, $B>0$. If $p_r>0$, $h\ge x(\Ehat-x)p_r$ gives
-$p_r\le(\Ehat+x)/(\Ehat x)$ and $B\ge1/\Ehat$ for $2x\le\Ehat$, $B\ge(\Ehat-x)/(2x^2)>0$ otherwise. Hence $p_v'\le0$
-wherever $p_v\ge0$, and $p_v(T)=0$ keeps $p_v\ge0$ backwards (Gr\"onwall for the negative part).
-\end{proof}
-
-\begin{lemma}[turning points under accretion]\label{lem:vaidya-turn}
-At a point with $\dot r=0$ along a minimizer, $\ddot r=h_{pp}\,\dot p_r-m'/r$, where
-\[
-  h_{pp}\dot p_r=\frac{(r-2m)P(p_v)}{\Ehat^2r^4\,[r(1-\Ehat p_v)-2m]}>0,
-\]
-$P(p_v)=8m^3+2m^2(\Ehat^2-6+4\Ehat p_v)r+3(\Ehat^2-2)m(\Ehat p_v-1)r^2-(\Ehat^2-1)(\Ehat p_v-1)r^3$. If
-$m'<r\,h_{pp}\dot p_r$ at every turning point, the minimizer has at most one periastron and no apoastron.
-\end{lemma}
-
-\begin{proof}
-$\dot r=0$ exactly at $p_r=\sqrt wJ/(\Ehat r\sqrt f)$, where $\partial_m\dot r=-1/r$; the constraint $h=\omega-p_v$
-fixes $J$. $P$ is affine in $p_v$, with $P(0)/m^3=au^3+3(a+1)u^2+2(a+1)u>0$, $a=\Ehat^2-1$, $u=(r-2m)/m$, and
-$P(\omega)=2m(r-2m)[(\Ehat^2-1)r+2m]>0$. By Lemma~\ref{lem:vaidya-q}, $0\le p_v<\omega$, so $P(p_v)>0$ and
-$r(1-\Ehat p_v)-2m>r(1-\Ehat\omega)-2m=0$. Under the condition on $m'$ every turning point is a strict local
-minimum of $r$, so there is at most one, a periastron.
-\end{proof}
-
-At $p_v=0$ the turning threshold tends to zero at the horizon; $m'\ge0$ alone does not enforce the
-inequality. For the cubic step from $1$ to $3/2$ of duration $1/2$, at its midpoint ($m=5/4$, $m'=3/2$), the
-equations admit a local apoastron with $r=3$, $p_v=\omega/2$ and $\ddot r=-23/54$. Theorem~\ref{thm:vaidya-late} does not use this lemma.
 
 \begin{theorem}[late accretion does not matter]\label{thm:vaidya-late}
 Let $\Ehat>1$, $0<m_0\le m_1$, $r_0,r_f>2m_1$ and $0<\delta<\pi$. Suppose that the frozen problem at mass $m_0$
@@ -4637,134 +3646,26 @@ The condition $\Lambda(s_*)>C_0$ compares $C_0$ with a lower bound for the cost 
 initial horizon and subsequently returning to the target; $\Lambda$ is a comparison weight, not the escape
 price of Theorem~\ref{thm:vaidya-escape}, which contains the return frontier.
 
-\begin{theorem}[early accretion beyond the critical separation]\label{thm:vaidya-early}
-Suppose that the frozen problem at mass $m_1$ has no minimizer at the separation $\delta$. Then there is
-$h_*>0$ such that every $m$ as above with $m=m_1$ on $[v_0+h,\infty)$, $0\le h\le h_*$, has $V_m(\delta)=B_m$, and no rail
-curve attains it. No bound on $m'$ is assumed.
-\end{theorem}
-
-\begin{proof}
-\emph{Idea.} A minimizer for a vanishing accretion layer either keeps its angular momentum away from zero,
-and then converges to a minimizer of the frozen final problem, which does not exist; or loses it, and then
-it cannot sweep the angle $\delta$.
-
-Put $v_0=0$ and $a=\Ehat^2-1$. Every minimizer costs at most $B_m\le\bar C=(r_0+r_f-4m_0)/\sqrt a$, by the three
-legs of Theorem~\ref{thm:vaidya-escape}; hence $2m_0<r\le r_0+\Ehat\bar C$. The rail speeds obey $|\dot r|<2\Ehat^2$
-and $|\dot\varphi|\le\Ehat/r$. For $h$ small the full fall does not meet the frontier during $[0,h]$, the
-frontier is $2m_1$ after $h$, and the formula of Theorem~\ref{thm:vaidya-escape} reads
-\[
-  B_m=\int_0^h\big(\Ehat+\sqrt{w(v,r_{\rm fall}(v))}\big)\dd v+R_1(r_{\rm fall}(h))+R_1(r_f),
-\]
-with $R_1$ the radial function at mass $m_1$; since $|r_{\rm fall}(h)-r_0|\le2\Ehat^2h$, $B_m\to B_1=R_1(r_0)+R_1(r_f)$
-uniformly over all admissible $m$. At mass $m_1$ a frozen segment with Clairaut constant $J$ has at most two monotone radial legs, and
-$|\dd\varphi|=Jw_{\rm warp}\,\dd\rho/(\rho\sqrt{\rho^2-J^2})$ with $w_{\rm warp}=\dd R/\dd\rho<b(r)=r\sqrt f/(r-m_1)$,
-and $b\to0$ at the horizon; splitting at a radius $r_s$ gives $\Delta\varphi\le\pi b(r_s)+2\arcsin(J/\rho(r_s))$. Fixing $r_s$
-close to the horizon and then letting $J\to0$ makes the angle as small as desired, uniformly and without
-equal radial end points.
-
-Suppose $h_n\to0$ and minimizers $\gamma_n$ with costs $C_n\le B_{m_n}$. The layer alone cannot reach the target,
-so $T_n>h_n$. If $J_n\to0$ along a subsequence, the angle of the layer, at most $\Ehat h_n/(r_0-2\Ehat^2h_n)$, and
-that of the frozen tail both tend to zero: a contradiction. Otherwise $J_n\ge j_0>0$, the tail stays in
-$\rho\ge j_0$, hence at a uniform distance from $2m_1$ and from the frontier, and
-$\int f\,\dd v=\Ehat C_n+r_f-r_0$ bounds the durations. By Arzel\`a--Ascoli and the closure of the
-velocity constraint through support functions, a subsequence converges to a relaxed curve of the
-frozen problem at $m_1$ with cost at most $B_1$, the frozen infimum: a frozen minimizer, which does not
-exist. The argument uses only $C_n\le B_{m_n}$, so it also excludes ties with the escape price.
-Theorem~\ref{thm:vaidya-exist-inf} gives $V_m=B_m$.
-\end{proof}
-
-\begin{lemma}[compactness of minimizers]\label{lem:vaidya-compact}
-Let $m_d(v)=\mu(v-v_0-d)$ with $\mu\in C^1$ non-decreasing, $\mu=m_0$ for $v\le0$ and $\mu=m_1$ for $v\ge\epsilon$, and
-let $0\le d\le D_0$. There is $J_*>0$ such that every minimizer has $J\ge J_*$; all minimizers stay at a uniform
-distance from the return frontier, have uniformly bounded duration, and form a compact family of clocked
-curves.
-\end{lemma}
-
-\begin{proof}
-On the region $2m_0\le r\le r_0+\Ehat\bar C$,
-$h_r=(2m/r^2)p_r-mS/(r^2\sqrt w)-\sqrt wJ^2/(r^3S)$ is bounded by $K_p|p_r|+K_JJ$, with no $m'$, while
-$\omega_r\ge\kappa>0$. For small $J$, in the strip $|p_r|\le\sqrt J$ one has $\dot p_r=\omega_r-h_r\ge\kappa/2$, so the
-costate crosses the strip at most once, in a clock $O(\sqrt J)$, and outside it $\dot\varphi\le\sqrt J/r^2$. Up to the clock
-$H=D_0+\epsilon$ the angle is $O(\sqrt J)$, and after $H$ the frozen tail sweeps an angle that tends to zero
-with $J$, as in the proof of Theorem~\ref{thm:vaidya-early}; so $J$ is bounded below. The zero of $p_r$ is not
-a periastron in Vaidya; the strip only controls the angular speed. Put
-$\xi_0=\min\{\rho^{-1}(J_*)-2m_1,\,r_f-2m_1\}>0$. If $T>H$, the frozen tail gives $r(H)-b(H)\ge\xi_0$; if $T\le H$, the
-target gives $r_f-b(T)\ge\xi_0$. Since $\dot r\le s_+(v,r)$ and $b'=s_+(v,b)$, the gap $g=r-b$ obeys $g'\le L_sg$, with
-$L_s$ a bound of $|\partial_rs_+|$, so $g\ge\xi_0e^{-L_sH}$ up to $\min(T,H)$; after $H$ the tail keeps its frozen gap.
-Costs then bound the durations, and Arzel\`a--Ascoli with the closure of the constraint through support
-functions, as in Theorem~\ref{thm:vaidya-exist}, gives compactness.
-\end{proof}
-
-\begin{theorem}[the last contact]\label{thm:vaidya-contact}
-In the setting of Lemma~\ref{lem:vaidya-compact}, assume the hypotheses of Theorem~\ref{thm:vaidya-early} with
-$0<\epsilon\le h_*$, and those of Theorem~\ref{thm:vaidya-late} with threshold $D$. Then $V_d$ and $B_d$ are
-continuous in $d$, the set $\{d\ge0:V_d=B_d\}$ is non-empty and compact, and its largest element $d_*$ satisfies
-$h_*-\epsilon<d_*<D$. For $d>d_*$ a minimizer exists, for $d\ge D$ it is the unique frozen minimizer $\gamma_0$, and at
-$d_*$ at least one interior minimizer ties with the escape price.
-\end{theorem}
-
-\begin{proof}
-The fall and the frontier solve scalar equations whose coefficients depend continuously on $d$, and the
-contact of the fall with the frontier is transversal, $s_--s_+=-2\Ehat\sqrt w<0$; so $B_d$ is continuous. For
-$V_d$ no nesting of the velocity bodies is assumed: they are not ordered in general as the mass varies.
-Set $v_0=0$. On a compact neighborhood of a finite $\epsilon_0$-optimal competitor of duration $T$, let
-$B_c\subset K$ uniformly, and let $L_K$ be a Lipschitz constant of the support functions in the clock and in
-$d$, per unit covector. Choose $k\ge\max\{1,4L_K/c\}$ and $\beta>0$ with $\beta e^{kT}\le1$ and $L_K|d-d_0|\le c\beta/4$,
-and follow the same spatial curve at the clock $t(s)=s+(\beta/k)(e^{ks}-1)$. The factor $1/t'(s)$ leaves a margin
-$c\beta e^{ks}/2$ inside the body, while $L_K|t(s)-s|\le c\beta e^{ks}/4$ and the change of parameter costs at most
-another quarter; so the retimed curve is admissible for $d$, with the same end points. The radial
-reduction turns it into a rail of equal cost, and letting $\beta\to0$ as $d\to d_0$ gives
-$\limsup_{d\to d_0}V_d\le V_{d_0}$. Lower semicontinuity follows
-from Lemma~\ref{lem:vaidya-compact} when minimizers exist, and from $V_d=B_d\to B_{d_0}\ge V_{d_0}$ otherwise.
-Hence the set $\{V_d=B_d\}$ is closed; it contains $[0,h_*-\epsilon]$, where no minimizer exists, by
-Theorem~\ref{thm:vaidya-early}. For $d\ge D$, the proof of Theorem~\ref{thm:vaidya-late} gives $B_d>C_0=V_d$ with a
-margin: a curve whose prefix reaches below $s_*$ pays at least $\Lambda(s_*)-C_0$ more than $C_0$, and one staying
-above $s_*$ on $[v_0,v_0+d]$ pays a fixed surplus already in an initial interval of length
-$\min\{d,(r_0-s_*)/(4\Ehat^2)\}$; the sequences computing the escape price arrive after $v_0+d$, since curves with
-that deadline keep a uniform gap by Theorem~\ref{thm:vaidya-exist}. Thus the equality set is a non-empty compact
-subset of $[0,D)$; write $d_*$ for its maximum. For $d>d_*$, $V_d<B_d$ and Theorem~\ref{thm:vaidya-exist-inf} gives a
-minimizer. Choosing $d_n\downarrow d_*$, Lemma~\ref{lem:vaidya-compact} gives a subsequence of minimizers converging
-to a minimizer at $d_*$, of cost $B_{d_*}$. Since no minimizer exists for $d\le h_*-\epsilon$, $h_*-\epsilon<d_*<D$.
-\end{proof}
-
-\begin{proposition}[structure in the separation]\label{prop:vaidya-delta}
-For a fixed profile with bounded mass, $r_0,r_f>2\sup m$ and $\delta\in[0,\pi]$, $V(\delta)$ is non-decreasing and Lipschitz,
-$|V(\delta_2)-V(\delta_1)|\le r_f|\delta_2-\delta_1|/\sqrt{\Ehat^2-1}$, and $V(\delta_1)<V(\delta_2)$ for $\delta_1<\delta_2$ whenever a
-minimizer exists at $\delta_2$. Under the hypotheses of Theorem~\ref{thm:vaidya-escape}, the escape price $B=B_V$ does not depend on $\delta$ and
-$V\le B$; if $\{\delta:V(\delta)=B\}$ is non-empty, it is an interval $[\delta_c,\pi]$, and no minimizer exists beyond
-$\delta_c$.
-\end{proposition}
-
-\begin{proof}
-The radial reduction gives monotonicity; a short rail arc at $r_f$, of cost per radian
-$r_f\sqrt f/\sqrt w\le r_f/\sqrt{\Ehat^2-1}$, gives the Lipschitz bound. Equality $V(\delta_1)=V(\delta_2)$ with a
-minimizer at $\delta_2$ would, by compressing its angular arc, give a relaxed minimizer at $\delta_1$ interior to
-$K$ on a set of positive measure, which is not a rail; at $\delta_2=\pi$ the same argument uses a chosen half
-great circle. The last statement follows by continuity.
-\end{proof}
-
-The set $\{V=B\}$ may be empty for a given profile; monotonicity alone does not produce a critical
-separation.
-
-\begin{remark}[an example with three phases]\label{rmk:vaidya-var-example}
-Let $\Ehat=\sqrt2$, $r_0=r_f=6$, $\delta=\pi/2$, $m_0=1$, $m_1=3/2$, and let $\mu$ be the cubic step of duration
-$\epsilon$. At the constant mass $3/2$ one has $r_0=4m_1$ and $\delta_c<39/25<\pi/2$, so the frozen final problem has no
-minimizer. With the constants of section~\ref{S-sec:supp-vaidya} of the supplementary material, Theorem~\ref{thm:vaidya-early} holds with
-$h_*=1/1000$ for every profile, Theorem~\ref{thm:vaidya-late} holds with $D=91$ for every shape of the
-accretion, and for $\epsilon=1/2000$ Theorem~\ref{thm:vaidya-contact} gives $1/2000<d_*<91$: no minimizer for
-$d\le1/2000$, a last contact with the escape price, and the frozen minimizer at mass $1$ for $d\ge91$.
-Numerically, for a step of duration $1/2$ the continued shallow extremal crosses the escape price near
-$d\approx0.6$ and coincides with the frozen minimizer for $d\ge14$, while a second, deep family of extremals
-stays above the escape price; these numbers are not certified.
-\end{remark}
+\paragraph{Early accretion and the last contact.} If the frozen problem at the final mass $m_1$ has no minimizer
+at the separation $\delta$, accretion completed soon enough leaves no minimizer either, with no bound on $m'$
+(Theorem~\ref{S-thm:vaidya-early}). For a translated profile $m_d(v)=\mu(v-v_0-d)$, with $\mu\in C^1$ non-decreasing, equal to $m_0$
+before $0$ and to $m_1$ after a transition of duration $0<\epsilon\le h_*$, and under the hypotheses of the early- and
+late-accretion theorems, the infimum and the escape price are continuous in the delay $d$; the set of delays at which
+they coincide is non-empty and compact, its largest element lies strictly
+between the early and the late thresholds, and there an interior minimizer ties with the escape price
+(Theorem~\ref{S-thm:vaidya-contact}). The infimum is non-decreasing and Lipschitz in the separation, and the set where
+it equals the escape price, when non-empty, is an interval $[\delta_c,\pi]$ (Proposition~\ref{S-prop:vaidya-delta}).
+These statements, two lemmas on the clock costate and on turning points under accretion, and an example with three
+phases are in section~\ref{S-sec:supp-vaidya-var} of the supplementary material.
 
 Here the obstruction to attainment is escape to the return frontier; no assertion about conjugate
 points is needed or made.
 
-Not proved: that for intermediate $d$ the minimizer is the continued shallow extremal, the uniqueness of
+Not proved: that for intermediate $d$ the minimizer is the continued shallow extremal of Remark~\ref{S-rmk:vaidya-var-example}, the uniqueness of
 the contact, and monotonicity of $V_d-B_d$. In particular, between the last contact and the threshold $D$
 the existence of a global minimizer is proved, but not its identification with a specific extremal.
 
+% the state-constrained problem (Conjecture 4) is outside the scope of this paper.
 
 % ======================================================================
 \section{Conclusions}
@@ -4773,11 +3674,12 @@ the existence of a global minimizer is proved, but not its identification with a
 Global minimality of controlled-rail brachistochrones has been settled, in explicit regimes, for the two
 costs that matter physically, and the two costs turned out to be governed by different mechanisms.
 
-\paragraph{Arrival time: the cut point.} The rails are the null curves of the auxiliary metric $\gopt$, so
-first arrival is a Fermat problem, and wherever $\gopt$ is globally hyperbolic an extremal is a global
-minimum among all three-dimensional competitors exactly up to its null cut point. For conformal
-Schwarzschild and for Vaidya with non-decreasing mass the cut point is at swept angle $\pi$ when
-$q\ge3/2$, with no assumption on how fast the factor or the mass changes; below $3/2$ the rule holds
+\paragraph{Arrival time: the cut point.} For the arrival branch we use the cone-structure formulation, deriving
+the auxiliary metric directly from the rail constraint: the rails are the null curves of $\gopt$ (of its analogue $G$
+in Vaidya), so first arrival is a Fermat problem, and wherever this metric is globally hyperbolic an extremal is a
+global minimum among all three-dimensional competitors exactly up to its null cut point. What is new is where that
+point lies. For conformal Schwarzschild and for Vaidya with non-decreasing mass the first event at swept angle $\pi$,
+if reached, is the cut point when $q\ge3/2$, with no assumption on how fast the factor or the mass changes; below $3/2$ the rule holds
 within an explicit radius, and for constant data it genuinely fails far out, where the Fermat geometry
 acquires a repulsive first-order mass. The thresholds come from sign conditions on curvature along null rays.
 For conformal Schwarzschild the difference of the two screen modes is independent of time derivatives
@@ -4833,34 +3735,3 @@ radii, and meets a stellar surface instead; its global problem is a weak-field o
 a state constraint at the surface and a slow mass loss. A central mass in an expanding universe in
 McVittie's form~\cite{McVittie1933}, which is not a conformal rescaling~\cite{Kaloper2010}, is a second natural
 continuation.
-
-\section*{Supplementary Material}
-The supplementary material contains the alternative convex-front argument, the descriptions of the
-computer-assisted certificates, and the detailed proofs and constants of the examples.
-
-\begin{acknowledgments}
-The author thanks the University of Pavia for a stimulating environment. The use of AI tools is described in the Introduction; all AI-assisted
-material incorporated in the manuscript was critically reviewed and independently verified by the author, who
-takes full responsibility for the accuracy, originality and integrity of the work. Symbolic checks used \textsc{Mathematica}~\cite{Mathematica} and
-\textsc{SymPy}~\cite{SymPy}; interval arithmetic used \textsc{mpmath}~\cite{mpmath}; numerical diagnostics used
-\textsc{NumPy}~\cite{NumPy} and \textsc{SciPy}~\cite{SciPy}. This research received no external funding.
-\end{acknowledgments}
-
-\section*{Author Declarations}
-\subsection*{Conflict of Interest}
-The author has no conflicts to disclose.
-
-\subsection*{Author Contributions}
-Iman Rosignoli: Conceptualization; Data curation; Formal analysis; Investigation; Methodology; Software;
-Validation; Visualization; Writing -- original draft; Writing -- review \& editing.
-
-\section*{Data Availability}
-The certificate files, the independent verifier with its tampering tests, the interval-arithmetic and Riemann-sum
-scripts and the symbolic verification scripts supporting the findings of this study will be openly available,
-with the preprint, in the folder \texttt{paper3} of the repository NonStationaryBrachistochrone2,
-\url{https://github.com/ImanetorX98/NonStationaryBrachistochrone2}, archived on Zenodo~\cite{Rosignoli2026CodeIII}. Each computer-assisted step of the paper is listed in its file
-\texttt{RESULTS\_MAP.md} with the script that checks it and the log of our run.
-
-\bibliography{refs3}
-
-\end{document}
